@@ -1,0 +1,816 @@
+{
+ "generated": "2026-10-23",
+ "currency": "ILS",
+ "program_rules": {
+  "mechir_matara_rmi_2021_2022": {
+   "status": "verified against the binding tender booklet 292/2021 (RMI Haifa) and its 19.9.2022 update",
+   "who_sets_price": "The RMI appraiser sets a 'שווי מ\"ר בנוי עיקרי' (value per built main m², excl. VAT) per complex; it is published in the tender. Developers compete only on the LAND price (Sela won complex ב with 227,876,555 ₪). Booklet cover: 'מסלול המכרז: דיור במחיר מטרה – תחרות על מחיר הקרקע'.",
+   "formula": "Price = price per m² × [apartment area × floor coefficient + balcony/garden at 30% of the first 30 m², 20% of m² 31–60, 10% of m² 61–120, 0 above 121 + storage area × 40% + number of parking spaces × 200%] + VAT; then minus 20%, but the discount (incl. VAT) is at most 300,000 ₪ (§3.4.13).",
+   "rule_text_3_4_13": "מחיר יחידת דיור במחיר מטרה, ייקבע בהתאם למכפלת שטחה בשווי מטר בנוי עיקרי שנקבע בטבלה לעיל ובשקלול המקדמים הרלוונטים: שטח הדירה, במטרים מרובעים; שטח מרפסת שמש, מקורה או לא מקורה, או שטח גינה ... עד לשטח של 30 מ\"ר כשהוא מוכפל ב-30%, בגין השטח שבין 31 מ\"ר ועד ל-60 מ\"ר ... ב-20%, בגין שטח שבין 61 מ\"ר ועד ל-120 מ\"ר ... ב-10%, בגין השטח שמעל ל-121 מ\"ר לא תחול גביה כלל; שטח מחסן המוצמד לדירה ... ב-40%; מספר חניות המוצמדות לדירה, כשהוא מוכפל ב-200%. על התוצאה ... בתוספת מע\"מ כחוק, תחושב הנחה בשיעור 20% ובלבד שסכום ההנחה עבור כל יחידת דיור כולל מע\"מ, לא יעלה על 300,000 שקלים חדשים.",
+   "discount_cap_check_500k": "Second test (§3.4.13.5 ג–ד): the 'updated price' = undiscounted price incl. VAT × (1 + 3.4% fixed coefficient). If updated price minus the discounted price is above 500,000 ₪, the excess is added back to the price. Only bites for apartments above ≈5.9M ₪, so not relevant here.",
+   "floor_coefficient": "§3.4.14: in a high-rise the price per m² is the middle residential floor's; +0.5% per floor above, −0.5% per floor below, capped at ±5%. Only floors with at least 2 apartments count. No view/orientation premium appears anywhere in the formula.",
+   "vat": "The price per m² is excl. VAT; VAT 'כחוק' is added before the discount (18% today). The 300K cap is on the discount incl. VAT.",
+   "indexation": "§3.4.15: the developer may link the price to the construction-inputs index (מדד תשומות הבנייה) only from the LATER of contract signing or the full building permit, and only on the part of the price that the Sale Law amendment 9 (2022) allows. Before that the price per m² is fixed in shekels. Amendment 9 (secondary source): the first 20% of the price is never linked, at most half of each payment after that can be linked, so at most ≈40% of the price is linked, and linkage stops at the contractual delivery date.",
+   "included": "§3.4.13.6: the price includes land, development, fees, connections, the lawyer (no extra legal fee may be charged, §3.4.15), Sale Law guarantees, registration, etc. Parking and storage are charged only through the 200% / 40% coefficients. §3.4.16: the developer may not charge the eligible buyer for changes or additions to the binding spec from signing until possession; §3.4.17: the buyer may waive listed spec items for a credit.",
+   "max_area": "Binding spec 4.1 (11.2.2022), ch. B §3.4: max apartment area by rooms: 4 rooms 110 m², 5 rooms 125, 6 rooms 145 (3 rooms 90). Each m² above the max that the Ministry approved is charged at 85% of the price per m² (§3.4.16).",
+   "which_units_are_free_market": "§3.4.3: 20% of the units, 'the most expensive in the project', go to the free market; when the target-price share is 80% or more (Sela: 738 of 923), ALL expensive units go to the free market. The Ministry may shift up to 10% of the units between the groups. Target-price units within each room group are the cheapest ones.",
+   "sources": [
+    "https://apps.land.gov.il/MichrazimSite/api/MichrazDetailsApi/GetFileContent?michrazID=20210292&rowID=3&pirsumType=2",
+    "https://apps.land.gov.il/MichrazimSite/#/michraz/20210292",
+    "https://www.gov.il/BlobFolder/policy/mifrat_mechir_lamishtaken/he/documents_dira_behanacha_mifrat_mechir_matara_11022022.pdf",
+    "https://tw-law.co.il/blog/construction-index-linkage-new-apartment/"
+   ]
+  },
+  "mechir_lamishtaken": {
+   "status": "secondary sources only, not checked against a tender booklet",
+   "who_sets_price": "The developer bids the price per m² it will sell at; the lowest bid wins (the land comes at a discount). Example in the law-firm explainer: bids of 6,500–8,000 ₪/m², and the 6,500 bidder wins and must sell at that price.",
+   "formula": "Price per m² (as bid) × area, with the same weightings as above in a real project's price sheet: balcony/garden 30% (≤30 m²), 20% (31–60), 10% (61–120); storage 40%; parking 200%. That example used a price per m² incl. VAT, and floor adjustments of −3%/−2%/−1% on floors 1–3 and +1% per floor from floor 7 (+2% floor 8, +3% floor 9). These details vary by tender.",
+   "discount": "No fixed % discount; the saving is whatever the gap is between the bid price and the market. The 2023 Globes piece notes the Attorney General's guidance (2019) not to allow discounts above ≈400K ₪ (later programs). The program ran in its original form until 2020.",
+   "sources": [
+    "https://elkayamlaw.co.il/מה-ההבדל-בין-דירה-בהנחה-למחיר-למשתכן/",
+    "https://consolia.gogeek.co.il/wp-content/uploads/2023/08/66918-mazeget_lamishtaken_light.pdf",
+    "https://www.globes.co.il/news/article.aspx?did=1001449223"
+   ]
+  },
+  "mechir_mufchat_dira_bimchir_mufchat": {
+   "status": "secondary sources only, not checked against a tender booklet",
+   "summary": "Minister Litzman's program, approved by the RMI council on 9.9.2020 (Esta annual report, Maya). Prices are based on a government appraisal, with a ceiling of 22,000 ₪/m² excl. VAT (25.7K incl.). In Sept 2022 the max discount in these tenders was set at 300,000 ₪ (Globes 13.6.2023). We have no booklet text for the exact formula; the gov.il pages are blocked to us.",
+   "note_on_2180": "The dira.moch.gov.il API lists lottery 2180 with ProcessName 'מחיר מופחת' but ResponsibilityDescription 'מחיר מטרה – ר.מ.י'. The tender itself (292/2021) is unambiguously a 'דיור במחיר מטרה' tender. Treat the 'מופחת' label as the site's own category name (unverified why).",
+   "sources": [
+    "https://www.globes.co.il/news/article.aspx?did=1001449223",
+    "https://mayafiles.tase.co.il/rpdf/1586001-1587000/P1586444-00.pdf",
+    "https://dira.moch.gov.il/api/Invoker?method=Projects&param=%3FfirstApplicantIdentityNumber%3D%26secondApplicantIdentityNumber%3D%26PageNumber%3D1%26PageSize%3D50%26LotteryNumber%3D2180%26"
+   ]
+  },
+  "current_successor_dira_behanacha": {
+   "status": "secondary sources",
+   "summary": "'דירה בהנחה' is the umbrella name for מחיר למשתכן, מחיר מטרה, מחיר מופחת and דירה להשכיר. On 12.6.2023 the RMI council raised the discount in new target-price lotteries to up to 25% and up to 500,000 ₪ vs the updated price (Globes 13.6.2023; per the Elkayam explainer it applies from the June 2023 tenders on, before that 20%/300K). Minister Goldknopf removed the per-m² price ceiling but capped the discount at 200,000 ₪ in high-demand areas. None of this changes 2180: the dira site still states 20% or 300,000 ₪ for this project.",
+   "sources": [
+    "https://www.globes.co.il/news/article.aspx?did=1001449223",
+    "https://elkayamlaw.co.il/מה-ההבדל-בין-דירה-בהנחה-למחיר-למשתכן/",
+    "https://klikatnadlan.co.il/dirabehanachaalltracks/",
+    "https://dira.moch.gov.il/api/Invoker?method=Projects&param=%3FfirstApplicantIdentityNumber%3D%26secondApplicantIdentityNumber%3D%26PageNumber%3D1%26PageSize%3D50%26LotteryNumber%3D2180%26"
+   ]
+  }
+ },
+ "project": {
+  "program": "דיור במחיר מטרה (RMI tender חי/292/2021, complex ב = plots 209, 210, 212, 213, 221, 2009), lottery 2180 (15.1.2023), developer Sela Esta (with Barel). dira API labels it 'מחיר מופחת' / 'מחיר מטרה – ר.מ.י'.",
+  "price_per_m2": 13076,
+  "price_per_m2_basis": "'שווי מ\"ר בנוי עיקרי בש\"ח (ללא מע\"מ)' for complex ב in the RMI update of 19.9.2022, which replaced the 13,524 of 15.9.2022 (that figure had a 3.4% CPI update baked in; the 18.9 notice says so). The dira.moch API returns PricePerUnit 13076 for 2180.",
+  "price_per_m2_incl_vat_today": 15430,
+  "vat": "Excluded from the 13,076 (the RMI table header says 'ללא מע\"מ'); add 18% (current rate) = 15,430/m². A forum quote (hasolidit, 3/2023) of 15,298/m² equals 13,076 × 1.17, the VAT rate in 2022. That fits, but the forum post itself is unverified.",
+  "discount_rule": "20% of the price incl. VAT, but at most 300,000 ₪ (tender §3.4.13; dira.moch notes: 'המחיר המוצג הוא לפני הנחה. סכום ההנחה במסלול זה עומד על 20% ממחיר הדירה המוצג (כולל מע\"מ) או 300,000 ₪, הנמוך מבין השניים'). For every 4/5-room Sela unit the 300K cap binds.",
+  "indexation": "Construction-inputs index from the later of contract signing or the full building permit (§3.4.15), only on the part allowed by Sale Law amendment 9 (≈40% max, until the contractual delivery date). dira.moch: 'המחיר למ\"ר, אינו כולל הצמדה למדד ככל וקיימת בהתאם לתנאי המכרז'. Permit status on dira: 'החלטת ועדה (היתר בתנאים)'; Esta Q1-2026 filing: excavation/shoring permit only. So no linkage has started yet (as far as the sources show).",
+  "area_rule": "'שטח דירה' and 'שטח מרפסת שמש' as defined in צו מכר דירות (טופס של מפרט), תשל\"ד-1974 (booklet definitions p.7–8). Apartment area = 'השטח הכלוא בתוך המצולע הנוצר על ידי הקווים העוברים על פניהם החיצוניים של קירות החוץ של הדירה'. An external wall includes the wall to the balcony, the floor corridor and a neighbour; against a neighbour the line runs through the middle of the wall; stone cladding counts, plaster doesn't. The safe room (ממ\"ד) is inside the polygon, so it counts. Balcony area = 'שטח הרצפה הכלוא בתוך המצולע הנוצר על ידי ... קירות החוץ או המעקים הבנויים של המרפסת ועל פניהם החיצוניים של קירות הדירה הגובלים במרפסת', then weighted 30/20/10%. So this is gross area including the external walls, i.e. the drawings' 'שטח מכר' column (tower B 124.7 vs licensing 122.09), not the licensing area. The service-balcony laundry niche is excluded (spec §2.1).",
+  "floor_premium": "Yes, a small one: ±0.5% per floor from the middle residential floor, capped at ±5% (§3.4.14). No view or orientation premium in the formula. The same price per m² applies to all target-price units in the complex.",
+  "free_market_units": "Tender: 738 target + 185 free market (19.9.2022 update). Esta Q1-2026: 764 target + 192 free market. Rule §3.4.3: the 20% most expensive units go to the free market. By our count from the drawings (957 units: 3r 265, 4r 239, 5r 250, 6r 203), the top ~20% by formula price would be mostly the 6-room, penthouse and garden units. Standard 4- and 5-room units are very likely target-price, but this is our INFERENCE, and the Ministry can move up to 10%.",
+  "sources": [
+   "https://apps.land.gov.il/MichrazimSite/api/MichrazDetailsApi/GetFileContent?michrazID=20210292&rowID=3&pirsumType=2",
+   "https://apps.land.gov.il/MichrazimSite/#/michraz/20210292",
+   "https://apps.land.gov.il/MichrazimSite/api/MichrazDetailsApi/Get?michrazID=20210292",
+   "https://dira.moch.gov.il/api/Invoker?method=Projects&param=%3FfirstApplicantIdentityNumber%3D%26secondApplicantIdentityNumber%3D%26PageNumber%3D1%26PageSize%3D50%26LotteryNumber%3D2180%26",
+   "https://dira.moch.gov.il/2180/0/ProjectInfo",
+   "https://www.gov.il/BlobFolder/policy/mifrat_mechir_lamishtaken/he/documents_dira_behanacha_mifrat_mechir_matara_11022022.pdf",
+   "https://www.engsapir.co.il/images/ul240756/e0d077517cf5b5674b43836b4d03f4bc.pdf",
+   "https://tw-law.co.il/blog/construction-index-linkage-new-apartment/",
+   "https://wizbid.co.il/tenders/20210292"
+  ]
+ },
+ "estimate_method": "price_by_floor[f] = 13,076 × (sale_area × (1+floor_coef(f)) + balcony_weighted + 2 × parking(1) + 0.4 × storage(0)) × 1.18 VAT − min(20%, 300,000). Floor coef applied to the apartment area only (the booklet says 'למ\"ר בנוי עיקרי בלבד'; it is ambiguous whether it also scales the balcony/parking, a difference of under 0.4%). All unit prices are ESTIMATES: today's VAT, no linkage, parking/storage assumed, middle-floor assumption.",
+ "units": [
+  {
+   "building_type": "tower",
+   "unit_type": "B",
+   "rooms": 5,
+   "plots": "209, 210, 212, 213, 221W, 221E",
+   "area_m2": 124.7,
+   "area_is_estimate": false,
+   "area_licensing_m2": 122.09,
+   "balcony_m2": 23.79,
+   "priced_area_m2": 133.84,
+   "est_price_before_discount": 2065062,
+   "discount": 300000,
+   "est_price_final": 1765062,
+   "reference_floor": 13,
+   "price_by_floor": {
+    "1": {
+     "floor": 1,
+     "floor_coef": -0.05,
+     "priced_area_m2": 127.6,
+     "est_price_before_discount": 1968858,
+     "discount": 300000,
+     "est_price_final": 1668858,
+     "check_500k_gap": 366941
+    },
+    "2": {
+     "floor": 2,
+     "floor_coef": -0.05,
+     "priced_area_m2": 127.6,
+     "est_price_before_discount": 1968858,
+     "discount": 300000,
+     "est_price_final": 1668858,
+     "check_500k_gap": 366941
+    },
+    "3": {
+     "floor": 3,
+     "floor_coef": -0.045,
+     "priced_area_m2": 128.23,
+     "est_price_before_discount": 1978478,
+     "discount": 300000,
+     "est_price_final": 1678478,
+     "check_500k_gap": 367268
+    },
+    "4": {
+     "floor": 4,
+     "floor_coef": -0.04,
+     "priced_area_m2": 128.85,
+     "est_price_before_discount": 1988099,
+     "discount": 300000,
+     "est_price_final": 1688099,
+     "check_500k_gap": 367595
+    },
+    "5": {
+     "floor": 5,
+     "floor_coef": -0.035,
+     "priced_area_m2": 129.47,
+     "est_price_before_discount": 1997719,
+     "discount": 300000,
+     "est_price_final": 1697719,
+     "check_500k_gap": 367922
+    },
+    "6": {
+     "floor": 6,
+     "floor_coef": -0.03,
+     "priced_area_m2": 130.1,
+     "est_price_before_discount": 2007340,
+     "discount": 300000,
+     "est_price_final": 1707340,
+     "check_500k_gap": 368250
+    },
+    "7": {
+     "floor": 7,
+     "floor_coef": -0.025,
+     "priced_area_m2": 130.72,
+     "est_price_before_discount": 2016960,
+     "discount": 300000,
+     "est_price_final": 1716960,
+     "check_500k_gap": 368577
+    },
+    "8": {
+     "floor": 8,
+     "floor_coef": -0.02,
+     "priced_area_m2": 131.34,
+     "est_price_before_discount": 2026580,
+     "discount": 300000,
+     "est_price_final": 1726580,
+     "check_500k_gap": 368904
+    },
+    "9": {
+     "floor": 9,
+     "floor_coef": -0.015,
+     "priced_area_m2": 131.97,
+     "est_price_before_discount": 2036201,
+     "discount": 300000,
+     "est_price_final": 1736201,
+     "check_500k_gap": 369231
+    },
+    "10": {
+     "floor": 10,
+     "floor_coef": -0.01,
+     "priced_area_m2": 132.59,
+     "est_price_before_discount": 2045821,
+     "discount": 300000,
+     "est_price_final": 1745821,
+     "check_500k_gap": 369558
+    },
+    "11": {
+     "floor": 11,
+     "floor_coef": -0.005,
+     "priced_area_m2": 133.21,
+     "est_price_before_discount": 2055442,
+     "discount": 300000,
+     "est_price_final": 1755442,
+     "check_500k_gap": 369885
+    },
+    "12": {
+     "floor": 12,
+     "floor_coef": 0.0,
+     "priced_area_m2": 133.84,
+     "est_price_before_discount": 2065062,
+     "discount": 300000,
+     "est_price_final": 1765062,
+     "check_500k_gap": 370212
+    },
+    "13": {
+     "floor": 13,
+     "floor_coef": 0.0,
+     "priced_area_m2": 133.84,
+     "est_price_before_discount": 2065062,
+     "discount": 300000,
+     "est_price_final": 1765062,
+     "check_500k_gap": 370212
+    },
+    "14": {
+     "floor": 14,
+     "floor_coef": 0.005,
+     "priced_area_m2": 134.46,
+     "est_price_before_discount": 2074682,
+     "discount": 300000,
+     "est_price_final": 1774682,
+     "check_500k_gap": 370539
+    },
+    "15": {
+     "floor": 15,
+     "floor_coef": 0.01,
+     "priced_area_m2": 135.08,
+     "est_price_before_discount": 2084303,
+     "discount": 300000,
+     "est_price_final": 1784303,
+     "check_500k_gap": 370866
+    },
+    "16": {
+     "floor": 16,
+     "floor_coef": 0.015,
+     "priced_area_m2": 135.71,
+     "est_price_before_discount": 2093923,
+     "discount": 300000,
+     "est_price_final": 1793923,
+     "check_500k_gap": 371193
+    },
+    "17": {
+     "floor": 17,
+     "floor_coef": 0.02,
+     "priced_area_m2": 136.33,
+     "est_price_before_discount": 2103544,
+     "discount": 300000,
+     "est_price_final": 1803544,
+     "check_500k_gap": 371520
+    },
+    "18": {
+     "floor": 18,
+     "floor_coef": 0.025,
+     "priced_area_m2": 136.95,
+     "est_price_before_discount": 2113164,
+     "discount": 300000,
+     "est_price_final": 1813164,
+     "check_500k_gap": 371848
+    },
+    "19": {
+     "floor": 19,
+     "floor_coef": 0.03,
+     "priced_area_m2": 137.58,
+     "est_price_before_discount": 2122785,
+     "discount": 300000,
+     "est_price_final": 1822785,
+     "check_500k_gap": 372175
+    },
+    "20": {
+     "floor": 20,
+     "floor_coef": 0.035,
+     "priced_area_m2": 138.2,
+     "est_price_before_discount": 2132405,
+     "discount": 300000,
+     "est_price_final": 1832405,
+     "check_500k_gap": 372502
+    },
+    "21": {
+     "floor": 21,
+     "floor_coef": 0.04,
+     "priced_area_m2": 138.83,
+     "est_price_before_discount": 2142025,
+     "discount": 300000,
+     "est_price_final": 1842025,
+     "check_500k_gap": 372829
+    },
+    "22": {
+     "floor": 22,
+     "floor_coef": 0.045,
+     "priced_area_m2": 139.45,
+     "est_price_before_discount": 2151646,
+     "discount": 300000,
+     "est_price_final": 1851646,
+     "check_500k_gap": 373156
+    },
+    "23": {
+     "floor": 23,
+     "floor_coef": 0.05,
+     "priced_area_m2": 140.07,
+     "est_price_before_discount": 2161266,
+     "discount": 300000,
+     "est_price_final": 1861266,
+     "check_500k_gap": 373483
+    },
+    "24": {
+     "floor": 24,
+     "floor_coef": 0.05,
+     "priced_area_m2": 140.07,
+     "est_price_before_discount": 2161266,
+     "discount": 300000,
+     "est_price_final": 1861266,
+     "check_500k_gap": 373483
+    }
+   },
+   "estimate": true,
+   "area_source": "/home/user/tab/files/neot_navon/haifa_permit_files/plot209+2009_גרמושקהPDF_01-09-2024_5.pdf (actually plot 212; p.1 table \"חישוב שטחים\": מרפסת זיזית / שטח מכר / שטח רישוי)",
+   "notes": [
+    "Area = the sale area ('שטח מכר') from the permit table plot 212 (sale area column); the tender prices 'שטח דירה' as defined in צו מכר דירות (טופס של מפרט), which is the sale area, not the licensing area.",
+    "ESTIMATE assumptions: 1 attached parking space (+2 m² equivalent ≈ 30,859 ₪ incl. VAT), no storage room (a 5 m² storage would add 0.4×5 = 2 m² equivalent ≈ 30,859 ₪ incl. VAT), VAT 18%, no index linkage yet.",
+    "Price at the middle floor shown; floor coefficient ±0.5% per floor from the middle residential floor(s), capped ±5% (tender §3.4.14). Middle floors assumed 12–13 (residential floors 1–24 assumed) — ESTIMATE.",
+    "If the developer prices on the licensing area (122.09) instead, the price before discount is 2,024,791 ₪ (final 1,724,791).",
+    "The 300K cap binds here (20% would be more), so the discount is a flat 300,000 ₪; the 500K updated-price check (§3.4.13.5) does not bite at these prices."
+   ]
+  },
+  {
+   "building_type": "tower",
+   "unit_type": "D",
+   "rooms": 4,
+   "plots": "209, 210, 212, 213, 221W, 221E",
+   "area_m2": 109.1,
+   "area_is_estimate": false,
+   "area_licensing_m2": 106.16,
+   "balcony_m2": 23.4,
+   "priced_area_m2": 118.12,
+   "est_price_before_discount": 1822554,
+   "discount": 300000,
+   "est_price_final": 1522554,
+   "reference_floor": 13,
+   "price_by_floor": {
+    "1": {
+     "floor": 1,
+     "floor_coef": -0.05,
+     "priced_area_m2": 112.66,
+     "est_price_before_discount": 1738385,
+     "discount": 300000,
+     "est_price_final": 1438385,
+     "check_500k_gap": 359105
+    },
+    "2": {
+     "floor": 2,
+     "floor_coef": -0.05,
+     "priced_area_m2": 112.66,
+     "est_price_before_discount": 1738385,
+     "discount": 300000,
+     "est_price_final": 1438385,
+     "check_500k_gap": 359105
+    },
+    "3": {
+     "floor": 3,
+     "floor_coef": -0.045,
+     "priced_area_m2": 113.21,
+     "est_price_before_discount": 1746802,
+     "discount": 300000,
+     "est_price_final": 1446802,
+     "check_500k_gap": 359391
+    },
+    "4": {
+     "floor": 4,
+     "floor_coef": -0.04,
+     "priced_area_m2": 113.76,
+     "est_price_before_discount": 1755219,
+     "discount": 300000,
+     "est_price_final": 1455219,
+     "check_500k_gap": 359677
+    },
+    "5": {
+     "floor": 5,
+     "floor_coef": -0.035,
+     "priced_area_m2": 114.3,
+     "est_price_before_discount": 1763636,
+     "discount": 300000,
+     "est_price_final": 1463636,
+     "check_500k_gap": 359964
+    },
+    "6": {
+     "floor": 6,
+     "floor_coef": -0.03,
+     "priced_area_m2": 114.85,
+     "est_price_before_discount": 1772052,
+     "discount": 300000,
+     "est_price_final": 1472052,
+     "check_500k_gap": 360250
+    },
+    "7": {
+     "floor": 7,
+     "floor_coef": -0.025,
+     "priced_area_m2": 115.39,
+     "est_price_before_discount": 1780469,
+     "discount": 300000,
+     "est_price_final": 1480469,
+     "check_500k_gap": 360536
+    },
+    "8": {
+     "floor": 8,
+     "floor_coef": -0.02,
+     "priced_area_m2": 115.94,
+     "est_price_before_discount": 1788886,
+     "discount": 300000,
+     "est_price_final": 1488886,
+     "check_500k_gap": 360822
+    },
+    "9": {
+     "floor": 9,
+     "floor_coef": -0.015,
+     "priced_area_m2": 116.48,
+     "est_price_before_discount": 1797303,
+     "discount": 300000,
+     "est_price_final": 1497303,
+     "check_500k_gap": 361108
+    },
+    "10": {
+     "floor": 10,
+     "floor_coef": -0.01,
+     "priced_area_m2": 117.03,
+     "est_price_before_discount": 1805720,
+     "discount": 300000,
+     "est_price_final": 1505720,
+     "check_500k_gap": 361394
+    },
+    "11": {
+     "floor": 11,
+     "floor_coef": -0.005,
+     "priced_area_m2": 117.57,
+     "est_price_before_discount": 1814137,
+     "discount": 300000,
+     "est_price_final": 1514137,
+     "check_500k_gap": 361681
+    },
+    "12": {
+     "floor": 12,
+     "floor_coef": 0.0,
+     "priced_area_m2": 118.12,
+     "est_price_before_discount": 1822554,
+     "discount": 300000,
+     "est_price_final": 1522554,
+     "check_500k_gap": 361967
+    },
+    "13": {
+     "floor": 13,
+     "floor_coef": 0.0,
+     "priced_area_m2": 118.12,
+     "est_price_before_discount": 1822554,
+     "discount": 300000,
+     "est_price_final": 1522554,
+     "check_500k_gap": 361967
+    },
+    "14": {
+     "floor": 14,
+     "floor_coef": 0.005,
+     "priced_area_m2": 118.67,
+     "est_price_before_discount": 1830971,
+     "discount": 300000,
+     "est_price_final": 1530971,
+     "check_500k_gap": 362253
+    },
+    "15": {
+     "floor": 15,
+     "floor_coef": 0.01,
+     "priced_area_m2": 119.21,
+     "est_price_before_discount": 1839388,
+     "discount": 300000,
+     "est_price_final": 1539388,
+     "check_500k_gap": 362539
+    },
+    "16": {
+     "floor": 16,
+     "floor_coef": 0.015,
+     "priced_area_m2": 119.76,
+     "est_price_before_discount": 1847804,
+     "discount": 300000,
+     "est_price_final": 1547804,
+     "check_500k_gap": 362825
+    },
+    "17": {
+     "floor": 17,
+     "floor_coef": 0.02,
+     "priced_area_m2": 120.3,
+     "est_price_before_discount": 1856221,
+     "discount": 300000,
+     "est_price_final": 1556221,
+     "check_500k_gap": 363112
+    },
+    "18": {
+     "floor": 18,
+     "floor_coef": 0.025,
+     "priced_area_m2": 120.85,
+     "est_price_before_discount": 1864638,
+     "discount": 300000,
+     "est_price_final": 1564638,
+     "check_500k_gap": 363398
+    },
+    "19": {
+     "floor": 19,
+     "floor_coef": 0.03,
+     "priced_area_m2": 121.39,
+     "est_price_before_discount": 1873055,
+     "discount": 300000,
+     "est_price_final": 1573055,
+     "check_500k_gap": 363684
+    },
+    "20": {
+     "floor": 20,
+     "floor_coef": 0.035,
+     "priced_area_m2": 121.94,
+     "est_price_before_discount": 1881472,
+     "discount": 300000,
+     "est_price_final": 1581472,
+     "check_500k_gap": 363970
+    },
+    "21": {
+     "floor": 21,
+     "floor_coef": 0.04,
+     "priced_area_m2": 122.48,
+     "est_price_before_discount": 1889889,
+     "discount": 300000,
+     "est_price_final": 1589889,
+     "check_500k_gap": 364256
+    },
+    "22": {
+     "floor": 22,
+     "floor_coef": 0.045,
+     "priced_area_m2": 123.03,
+     "est_price_before_discount": 1898306,
+     "discount": 300000,
+     "est_price_final": 1598306,
+     "check_500k_gap": 364542
+    },
+    "23": {
+     "floor": 23,
+     "floor_coef": 0.05,
+     "priced_area_m2": 123.57,
+     "est_price_before_discount": 1906723,
+     "discount": 300000,
+     "est_price_final": 1606723,
+     "check_500k_gap": 364829
+    },
+    "24": {
+     "floor": 24,
+     "floor_coef": 0.05,
+     "priced_area_m2": 123.57,
+     "est_price_before_discount": 1906723,
+     "discount": 300000,
+     "est_price_final": 1606723,
+     "check_500k_gap": 364829
+    }
+   },
+   "estimate": true,
+   "area_source": "/home/user/tab/files/neot_navon/haifa_permit_files/plot209+2009_גרמושקהPDF_01-09-2024_5.pdf (actually plot 212; p.1 table \"חישוב שטחים\": מרפסת זיזית / שטח מכר / שטח רישוי)",
+   "notes": [
+    "Area = the sale area ('שטח מכר') from the permit table plot 212 (sale area column); the tender prices 'שטח דירה' as defined in צו מכר דירות (טופס של מפרט), which is the sale area, not the licensing area.",
+    "ESTIMATE assumptions: 1 attached parking space (+2 m² equivalent ≈ 30,859 ₪ incl. VAT), no storage room (a 5 m² storage would add 0.4×5 = 2 m² equivalent ≈ 30,859 ₪ incl. VAT), VAT 18%, no index linkage yet.",
+    "Price at the middle floor shown; floor coefficient ±0.5% per floor from the middle residential floor(s), capped ±5% (tender §3.4.14). Middle floors assumed 12–13 (residential floors 1–24 assumed) — ESTIMATE.",
+    "If the developer prices on the licensing area (106.16) instead, the price before discount is 1,777,191 ₪ (final 1,477,191).",
+    "The 300K cap binds here (20% would be more), so the discount is a flat 300,000 ₪; the 500K updated-price check (§3.4.13.5) does not bite at these prices."
+   ]
+  },
+  {
+   "building_type": "boutique",
+   "unit_type": "BM",
+   "rooms": 5,
+   "plots": "Sela boutiques with BM",
+   "area_m2": 124.8,
+   "area_is_estimate": false,
+   "area_licensing_m2": 122.56,
+   "balcony_m2": 20.21,
+   "priced_area_m2": 132.86,
+   "est_price_before_discount": 2050034,
+   "discount": 300000,
+   "est_price_final": 1750034,
+   "reference_floor": 3,
+   "price_by_floor": {
+    "1": {
+     "floor": 1,
+     "floor_coef": -0.005,
+     "priced_area_m2": 132.24,
+     "est_price_before_discount": 2040405,
+     "discount": 300000,
+     "est_price_final": 1740405,
+     "check_500k_gap": 369374
+    },
+    "2": {
+     "floor": 2,
+     "floor_coef": 0.0,
+     "priced_area_m2": 132.86,
+     "est_price_before_discount": 2050034,
+     "discount": 300000,
+     "est_price_final": 1750034,
+     "check_500k_gap": 369701
+    },
+    "3": {
+     "floor": 3,
+     "floor_coef": 0.0,
+     "priced_area_m2": 132.86,
+     "est_price_before_discount": 2050034,
+     "discount": 300000,
+     "est_price_final": 1750034,
+     "check_500k_gap": 369701
+    },
+    "4": {
+     "floor": 4,
+     "floor_coef": 0.005,
+     "priced_area_m2": 133.49,
+     "est_price_before_discount": 2059662,
+     "discount": 300000,
+     "est_price_final": 1759662,
+     "check_500k_gap": 370028
+    },
+    "5": {
+     "floor": 5,
+     "floor_coef": 0.01,
+     "priced_area_m2": 134.11,
+     "est_price_before_discount": 2069290,
+     "discount": 300000,
+     "est_price_final": 1769290,
+     "check_500k_gap": 370356
+    },
+    "6": {
+     "floor": 6,
+     "floor_coef": 0.015,
+     "priced_area_m2": 134.73,
+     "est_price_before_discount": 2078918,
+     "discount": 300000,
+     "est_price_final": 1778918,
+     "check_500k_gap": 370683
+    }
+   },
+   "estimate": true,
+   "area_source": "/home/user/tab/files/neot_navon/haifa_permit_files/plot209+2009_גרמושקהPDF_01-09-2024_5.pdf (actually plot 212; p.1 table \"חישוב שטחים\": מרפסת זיזית / שטח מכר / שטח רישוי)",
+   "notes": [
+    "Area = the sale area ('שטח מכר') from the permit table plot 212 (sale area column); the tender prices 'שטח דירה' as defined in צו מכר דירות (טופס של מפרט), which is the sale area, not the licensing area.",
+    "ESTIMATE assumptions: 1 attached parking space (+2 m² equivalent ≈ 30,859 ₪ incl. VAT), no storage room (a 5 m² storage would add 0.4×5 = 2 m² equivalent ≈ 30,859 ₪ incl. VAT), VAT 18%, no index linkage yet.",
+    "Price at the middle floor shown; floor coefficient ±0.5% per floor from the middle residential floor(s), capped ±5% (tender §3.4.14). Middle floors assumed 2–3 (floors 0–5 with ≥2 units assumed; BM/E sit on floors 1–5, floor 6 kept as a what-if) — ESTIMATE.",
+    "If the developer prices on the licensing area (122.56) instead, the price before discount is 2,015,471 ₪ (final 1,715,471).",
+    "The 300K cap binds here (20% would be more), so the discount is a flat 300,000 ₪; the 500K updated-price check (§3.4.13.5) does not bite at these prices."
+   ]
+  },
+  {
+   "building_type": "boutique",
+   "unit_type": "E",
+   "rooms": 4,
+   "plots": "Sela boutiques with E",
+   "area_m2": 107.3,
+   "area_is_estimate": false,
+   "area_licensing_m2": 105.12,
+   "balcony_m2": 20.46,
+   "priced_area_m2": 115.44,
+   "est_price_before_discount": 1781171,
+   "discount": 300000,
+   "est_price_final": 1481171,
+   "reference_floor": 3,
+   "price_by_floor": {
+    "1": {
+     "floor": 1,
+     "floor_coef": -0.005,
+     "priced_area_m2": 114.9,
+     "est_price_before_discount": 1772893,
+     "discount": 300000,
+     "est_price_final": 1472893,
+     "check_500k_gap": 360278
+    },
+    "2": {
+     "floor": 2,
+     "floor_coef": 0.0,
+     "priced_area_m2": 115.44,
+     "est_price_before_discount": 1781171,
+     "discount": 300000,
+     "est_price_final": 1481171,
+     "check_500k_gap": 360560
+    },
+    "3": {
+     "floor": 3,
+     "floor_coef": 0.0,
+     "priced_area_m2": 115.44,
+     "est_price_before_discount": 1781171,
+     "discount": 300000,
+     "est_price_final": 1481171,
+     "check_500k_gap": 360560
+    },
+    "4": {
+     "floor": 4,
+     "floor_coef": 0.005,
+     "priced_area_m2": 115.97,
+     "est_price_before_discount": 1789449,
+     "discount": 300000,
+     "est_price_final": 1489449,
+     "check_500k_gap": 360841
+    },
+    "5": {
+     "floor": 5,
+     "floor_coef": 0.01,
+     "priced_area_m2": 116.51,
+     "est_price_before_discount": 1797727,
+     "discount": 300000,
+     "est_price_final": 1497727,
+     "check_500k_gap": 361123
+    },
+    "6": {
+     "floor": 6,
+     "floor_coef": 0.015,
+     "priced_area_m2": 117.05,
+     "est_price_before_discount": 1806005,
+     "discount": 300000,
+     "est_price_final": 1506005,
+     "check_500k_gap": 361404
+    }
+   },
+   "estimate": true,
+   "area_source": "/home/user/tab/files/neot_navon/haifa_permit_files/plot209+2009_גרמושקהPDF_01-09-2024_5.pdf (actually plot 212; p.1 table \"חישוב שטחים\": מרפסת זיזית / שטח מכר / שטח רישוי)",
+   "notes": [
+    "Area = the sale area ('שטח מכר') from the permit table plot 212 (sale area column); the tender prices 'שטח דירה' as defined in צו מכר דירות (טופס של מפרט), which is the sale area, not the licensing area.",
+    "ESTIMATE assumptions: 1 attached parking space (+2 m² equivalent ≈ 30,859 ₪ incl. VAT), no storage room (a 5 m² storage would add 0.4×5 = 2 m² equivalent ≈ 30,859 ₪ incl. VAT), VAT 18%, no index linkage yet.",
+    "Price at the middle floor shown; floor coefficient ±0.5% per floor from the middle residential floor(s), capped ±5% (tender §3.4.14). Middle floors assumed 2–3 (floors 0–5 with ≥2 units assumed; BM/E sit on floors 1–5, floor 6 kept as a what-if) — ESTIMATE.",
+    "If the developer prices on the licensing area (105.12) instead, the price before discount is 1,747,535 ₪ (final 1,447,535).",
+    "The 300K cap binds here (20% would be more), so the discount is a flat 300,000 ₪; the 500K updated-price check (§3.4.13.5) does not bite at these prices."
+   ]
+  },
+  {
+   "building_type": "boutique",
+   "unit_type": "I",
+   "rooms": 4,
+   "plots": "210/5",
+   "area_m2": 88.0,
+   "area_is_estimate": true,
+   "area_licensing_m2": 86.2,
+   "balcony_m2": null,
+   "priced_area_m2": 90.0,
+   "est_price_before_discount": 1388671,
+   "discount": 277734,
+   "est_price_final": 1110937,
+   "reference_floor": 3,
+   "price_by_floor": {
+    "1": {
+     "floor": 1,
+     "floor_coef": -0.005,
+     "priced_area_m2": 89.56,
+     "est_price_before_discount": 1381882,
+     "discount": 276376,
+     "est_price_final": 1105506,
+     "check_500k_gap": 323360
+    },
+    "2": {
+     "floor": 2,
+     "floor_coef": 0.0,
+     "priced_area_m2": 90.0,
+     "est_price_before_discount": 1388671,
+     "discount": 277734,
+     "est_price_final": 1110937,
+     "check_500k_gap": 324949
+    },
+    "3": {
+     "floor": 3,
+     "floor_coef": 0.0,
+     "priced_area_m2": 90.0,
+     "est_price_before_discount": 1388671,
+     "discount": 277734,
+     "est_price_final": 1110937,
+     "check_500k_gap": 324949
+    },
+    "4": {
+     "floor": 4,
+     "floor_coef": 0.005,
+     "priced_area_m2": 90.44,
+     "est_price_before_discount": 1395460,
+     "discount": 279092,
+     "est_price_final": 1116368,
+     "check_500k_gap": 326538
+    },
+    "5": {
+     "floor": 5,
+     "floor_coef": 0.01,
+     "priced_area_m2": 90.88,
+     "est_price_before_discount": 1402249,
+     "discount": 280450,
+     "est_price_final": 1121799,
+     "check_500k_gap": 328126
+    },
+    "6": {
+     "floor": 6,
+     "floor_coef": 0.015,
+     "priced_area_m2": 91.32,
+     "est_price_before_discount": 1409038,
+     "discount": 281808,
+     "est_price_final": 1127231,
+     "check_500k_gap": 329715
+    }
+   },
+   "estimate": true,
+   "area_source": "/home/user/tab/files/neot_navon/gramushka_plot210.pdf (210/5, type I)",
+   "notes": [
+    "Area = the sale area ('שטח מכר') from the 210/5 drawing (licensing area only); the tender prices 'שטח דירה' as defined in צו מכר דירות (טופס של מפרט), which is the sale area, not the licensing area.",
+    "ESTIMATE: no sale area found for type I; used licensing 86.2 × 1.021 (the E-type sale/licensing ratio). No balcony area found, so the balcony is priced as 0. Each balcony m² up to 30 adds 0.3 × 13,076 × 1.18 ≈ 4,629 ₪ before the discount.",
+    "ESTIMATE assumptions: 1 attached parking space (+2 m² equivalent ≈ 30,859 ₪ incl. VAT), no storage room (a 5 m² storage would add 0.4×5 = 2 m² equivalent ≈ 30,859 ₪ incl. VAT), VAT 18%, no index linkage yet.",
+    "Price at the middle floor shown; floor coefficient ±0.5% per floor from the middle residential floor(s), capped ±5% (tender §3.4.14). Middle floors assumed 2–3 (floors 0–5 with ≥2 units assumed; BM/E sit on floors 1–5, floor 6 kept as a what-if) — ESTIMATE.",
+    "If the developer prices on the licensing area (86.2) instead, the price before discount is 1,360,898 ₪ (final 1,088,718).",
+    "The 300K cap binds here (20% would be more), so the discount is a flat 300,000 ₪; the 500K updated-price check (§3.4.13.5) does not bite at these prices."
+   ]
+  }
+ ],
+ "unverified": [
+  "Number of parking spaces and storage rooms attached to each Sela unit (assumed 1 parking, 0 storage).",
+  "Which floors count for the floor coefficient (assumed towers 1–24, boutiques 0–5).",
+  "Tower unit areas are from plot 212's table; assumed the same in 209/210/213/221.",
+  "Type I (210/5) sale area and balcony.",
+  "Whether a full permit exists yet, so whether linkage has started.",
+  "Which exact units Sela/the Ministry put in the free market.",
+  "מחיר למשתכן / מחיר מופחת formulas: secondary sources only."
+ ]
+}

@@ -1,0 +1,400 @@
+[
+{
+"id": "B209_158",
+"plot": "209",
+"num": "2",
+"typ": "C2",
+"units": [
+{
+"k": "E4",
+"corner": "NW",
+"balc": "N",
+"est": 0
+},
+{
+"k": "BM5",
+"corner": "NE",
+"balc": "N",
+"est": 0
+}
+]
+},
+{
+"id": "B209_157",
+"plot": "209",
+"num": "3",
+"typ": "C2",
+"units": [
+{
+"k": "E4",
+"corner": "NW",
+"balc": "W",
+"est": 0
+},
+{
+"k": "BM5",
+"corner": "SW",
+"balc": "W",
+"est": 0
+}
+]
+},
+{
+"id": "B209_d1",
+"plot": "209",
+"num": "4",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "W",
+"est": 0
+},
+{
+"k": "E4",
+"corner": "SW",
+"balc": "W",
+"est": 0
+}
+]
+},
+{
+"id": "B209_70",
+"plot": "209",
+"num": "5",
+"typ": "B2",
+"units": [
+{
+"k": "X",
+"balc": "S",
+"est": 1
+}
+]
+},
+{
+"id": "B209_69",
+"plot": "209",
+"num": "6",
+"typ": "C1",
+"units": [
+{
+"k": "E4",
+"corner": "SE",
+"balc": "S",
+"est": 0
+},
+{
+"k": "BM5",
+"corner": "SW",
+"balc": "S",
+"est": 0
+}
+]
+},
+{
+"id": "B210_66",
+"plot": "210",
+"num": "2",
+"typ": "B2",
+"units": [
+{
+"k": "X",
+"balc": "N",
+"est": 1
+}
+]
+},
+{
+"id": "B210_65",
+"plot": "210",
+"num": "3",
+"typ": "B2",
+"units": [
+{
+"k": "X",
+"balc": "N",
+"est": 1
+}
+]
+},
+{
+"id": "B210_64",
+"plot": "210",
+"num": "4",
+"typ": "B",
+"units": [
+{
+"k": "X",
+"balc": "E",
+"est": 1
+}
+]
+},
+{
+"id": "B210_63",
+"plot": "210",
+"num": "5",
+"typ": "C3",
+"units": [
+{
+"k": "BM5",
+"corner": "SW",
+"balc": "S",
+"est": 0
+},
+{
+"k": "I4",
+"corner": "NE",
+"balc": "E",
+"est": 0
+}
+]
+},
+{
+"id": "B210_62",
+"plot": "210",
+"num": "6",
+"typ": "B2",
+"units": [
+{
+"k": "X",
+"balc": "S",
+"est": 1
+}
+]
+},
+{
+"id": "B210_61",
+"plot": "210",
+"num": "7",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "W",
+"est": 1
+},
+{
+"k": "E4",
+"corner": "SW",
+"balc": "W",
+"est": 1
+}
+]
+},
+{
+"id": "B212_55",
+"plot": "212",
+"num": "7",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "W",
+"est": 0
+},
+{
+"k": "E4",
+"corner": "SW",
+"balc": "W",
+"est": 0
+}
+]
+},
+{
+"id": "B212_54",
+"plot": "212",
+"num": "8",
+"typ": "C1",
+"units": [
+{
+"k": "E4",
+"corner": "SW",
+"balc": "S",
+"est": 0
+},
+{
+"k": "BM5",
+"corner": "SE",
+"balc": "S",
+"est": 0
+}
+]
+},
+{
+"id": "B212_d1",
+"plot": "212",
+"num": "9",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "SW",
+"balc": "S",
+"est": 0
+},
+{
+"k": "E4",
+"corner": "SE",
+"balc": "S",
+"est": 0
+}
+]
+},
+{
+"id": "B212_147",
+"plot": "212",
+"num": "10",
+"typ": "C2",
+"units": [
+{
+"k": "E4",
+"corner": "NE",
+"balc": "E",
+"est": 0
+},
+{
+"k": "BM5",
+"corner": "SE",
+"balc": "E",
+"est": 0
+}
+]
+},
+{
+"id": "B212_148",
+"plot": "212",
+"num": "11",
+"typ": "C2",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "N",
+"est": 0
+},
+{
+"k": "E4",
+"corner": "NE",
+"balc": "N",
+"est": 0
+}
+]
+},
+{
+"id": "B213_53",
+"plot": "213",
+"num": "25",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "W",
+"est": 1
+},
+{
+"k": "E4",
+"corner": "SW",
+"balc": "W",
+"est": 1
+}
+]
+},
+{
+"id": "B213_146",
+"plot": "213",
+"num": "26",
+"typ": "C2",
+"units": [
+{
+"k": "E4",
+"corner": "NW",
+"balc": "W",
+"est": 1
+},
+{
+"k": "BM5",
+"corner": "SW",
+"balc": "W",
+"est": 1
+}
+]
+},
+{
+"id": "B213_145",
+"plot": "213",
+"num": "27",
+"typ": "C2",
+"units": [
+{
+"k": "E4",
+"corner": "NW",
+"balc": "N",
+"est": 0
+},
+{
+"k": "BM5",
+"corner": "NE",
+"balc": "N",
+"est": 0
+}
+]
+},
+{
+"id": "B213_52",
+"plot": "213",
+"num": "28",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "N",
+"est": 1
+},
+{
+"k": "E4",
+"corner": "NE",
+"balc": "N",
+"est": 1
+}
+]
+},
+{
+"id": "B221_18",
+"plot": "221",
+"num": "15",
+"typ": "C1",
+"units": [
+{
+"k": "BM5",
+"corner": "NW",
+"balc": "N",
+"est": 0
+},
+{
+"k": "E4",
+"corner": "NE",
+"balc": "N",
+"est": 0
+}
+]
+},
+{
+"id": "B221_19",
+"plot": "221",
+"num": "16",
+"typ": "B1",
+"units": [
+{
+"k": "X",
+"balc": "W",
+"est": 1
+}
+]
+}
+]

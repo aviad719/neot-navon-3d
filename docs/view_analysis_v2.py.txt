@@ -1,0 +1,235 @@
+
+import json, io, time, sys, os
+import numpy as np, cv2, requests
+import scipy.ndimage as ndi
+from pyproj import Transformer
+from shapely.geometry import Polygon
+from collections import Counter
+from PIL import Image
+W="/home/user/tab/files/neot_navon/model/"; OUT="/home/user/tab/files/neot_navon/model_out/"
+t0=time.time()
+bj=json.load(open(OUT+"buildings_itm.json"))["buildings"]
+data=json.load(open(W+"site/data.json"))
+OX,OY=data["origin"]
+# ---------- corrections from permit drawings (2026-10-23) ----------
+corr_log=[]
+NOCORR=bool(os.environ.get("NOCORR"))
+for b in ([] if NOCORR else bj):
+    p=b["plot"]; old=(b["kind"],b["floors"],b["ground"],b["top"])
+    if p in ("217","218"):
+        if b["kind"]=="tower":
+            b["kind"]="boutique"
+        b["floors"]=8; b["h"]=24.83; b["top"]=round(b["ground"]+24.83,2)
+        b["src"]=("גרמושקה %s: אין מגדל, רק בנייני בוטיק קרקע+7; גג +24.83 מעל ±0.00 (חתך). מפלס קרקע לכל בניין מה-DEM (הערכה)"%p)
+    elif p=="216":
+        if b["kind"]=="tower":
+            b["ground"]=46.7; b["top"]=117.9; b["floors"]=23; b["h"]=71.2
+            b["src"]="גרמושקה 216 (חתך): ±0.00=46.70, גג 117.90 אבס׳, ראש 120.90; קרקע+22"
+        else:
+            b["floors"]=8; b["h"]=24.41; b["top"]=round(b["ground"]+24.41,2)
+            b["src"]="גרמושקה 216 (חזית): בוטיק קרקע+7, גג +24.41 (בבניין שנמדד ±0.00=47.00, גג 71.41); קרקע לשאר מה-DEM"
+    elif p=="231" and b["kind"]=="tower":
+        b["ground"]=48.0; b["top"]=125.34; b["floors"]=25; b["h"]=77.34
+        b["src"]="גרמושקה 231 (חתך): ±0.00=48.00, קומה 3.06 מ׳, גג +77.34 (125.34 אבס׳), ראש 127.94"
+    new=(b["kind"],b["floors"],b["ground"],b["top"])
+    if new!=old: corr_log.append((b["id"],old,new))
+if not NOCORR: json.dump({"buildings":bj},open(OUT+"buildings_itm_v2.json","w"),ensure_ascii=False)
+for c in corr_log: print("CORR",c)
+for b in bj: b["poly"]=Polygon(b["poly_itm"]).buffer(0)
+ctx=[]
+for c in data["context"]:
+    P=[(x+OX,y+OY) for x,y in c["poly"]]
+    try: g=Polygon(P).buffer(0)
+    except Exception: continue
+    if g.is_empty: continue
+    if g.geom_type!="Polygon": g=max(g.geoms,key=lambda q:q.area)
+    ctx.append(dict(poly=g,ground=c["g"],top=c["g"]+c["h"],name=c.get("name")))
+nB=len(bj)
+allb=bj+[{"plot":"existing","kind":"existing",**c} for c in ctx]
+# ---------- DEM ----------
+tf=Transformer.from_crs(2039,4326,always_xy=True); tb=Transformer.from_crs(4326,2039,always_xy=True)
+def deg2tile(lat,lon,z):
+    lat=np.asarray(lat,float); lon=np.asarray(lon,float); n=2**z
+    return (lon+180)/360*n, (1-np.arcsinh(np.tan(np.radians(lat)))/np.pi)/2*n
+def terrarium(z,lat0,lat1,lon0,lon1):
+    x0,y1=deg2tile(lat0,lon0,z); x1,y0=deg2tile(lat1,lon1,z); x0,x1,y0,y1=int(x0),int(x1),int(y0),int(y1)
+    arr=np.zeros(((y1-y0+1)*256,(x1-x0+1)*256),np.float32)
+    for x in range(x0,x1+1):
+        for y in range(y0,y1+1):
+            t=requests.get(f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",timeout=30)
+            im=np.array(Image.open(io.BytesIO(t.content)).convert("RGB")).astype(np.float32)
+            arr[(y-y0)*256:(y-y0+1)*256,(x-x0)*256:(x-x0+1)*256]=im[:,:,0]*256+im[:,:,1]+im[:,:,2]/256-32768
+    return arr,(x0,y0,z)
+def make_sampler(dem,o):
+    x0,y0,z=o
+    def s(X,Y):
+        lon,lat=tf.transform(X,Y); tx,ty=deg2tile(lat,lon,z)
+        return ndi.map_coordinates(dem,[np.atleast_1d((np.asarray(ty)-y0)*256)-0.5,np.atleast_1d((np.asarray(tx)-x0)*256)-0.5],order=1)
+    return s
+meta=json.load(open(W+"dem_meta.json"))
+dem13=np.load(W+"dem13.npy"); dem15=np.load(W+"dem15.npy")
+o13=tuple(meta["o13"]); o15=tuple(meta["o15"])
+if os.path.exists(W+"dem12.npy"):
+    dem12=np.load(W+"dem12.npy"); o12=tuple(json.load(open(W+"dem12_meta.json")))
+else:
+    dem12,o12=terrarium(12,32.60,32.98,34.80,35.20); np.save(W+"dem12.npy",dem12); json.dump(o12,open(W+"dem12_meta.json","w"))
+s13=make_sampler(dem13,o13); s12=make_sampler(dem12,o12)
+d15=dem15.copy(); bad=d15<-20
+yy,xx=np.where(bad)
+if len(yy):
+    x0,y0,z=o15; n=2**z; tx=x0+(xx+0.5)/256; ty=y0+(yy+0.5)/256
+    lon=tx/n*360-180; lat=np.degrees(np.arctan(np.sinh(np.pi*(1-2*ty/n)))); X,Y=tb.transform(lon,lat); d15[yy,xx]=s13(X,Y)
+s15=make_sampler(d15,o15)
+def s_any(X,Y):
+    X=np.asarray(X,float).ravel(); Y=np.asarray(Y,float).ravel(); lon,lat=tf.transform(X,Y)
+    out=np.empty(X.size,np.float32)
+    i15=(lat>32.7655)&(lat<32.7895)&(lon>34.9505)&(lon<34.9845)
+    i13=(~i15)&(lat>32.681)&(lat<32.879)&(lon>34.881)&(lon<35.099)
+    i12=~(i15|i13)
+    if i15.any(): out[i15]=s15(X[i15],Y[i15])
+    if i13.any(): out[i13]=s13(X[i13],Y[i13])
+    if i12.any(): out[i12]=s12(X[i12],Y[i12])
+    return out
+# coarse 10 m grid for long rays + sea mask
+cres=10.0; X0c,X1c,Y0c,Y1c=192000,206000,736000,756000
+cxs=np.arange(X0c,X1c,cres)+cres/2; cys=np.arange(Y1c,Y0c,-cres)-cres/2
+CXX,CYY=np.meshgrid(cxs,cys)
+coarse=s_any(CXX,CYY).reshape(CXX.shape)
+lab,nl=ndi.label(coarse<=0.3); wl=set(np.unique(lab[:,0]))-{0}; sea=np.isin(lab,list(wl))
+bay_mask=sea&(CYY>747300)&(CXX>198800)
+print("coarse",coarse.shape,"sea frac",round(sea.mean(),3),time.time()-t0,flush=True)
+# fine 2 m grid
+FX0,FX1,FY0,FY1,FR=195000,198600,741400,745000,2.0
+fxs=np.arange(FX0,FX1,FR)+FR/2; fys=np.arange(FY1,FY0,-FR)-FR/2
+FXX,FYY=np.meshgrid(fxs,fys)
+fterr=s_any(FXX,FYY).reshape(FXX.shape); del FXX,FYY
+def rasterize(blds,scen):
+    Hb=np.zeros(fterr.shape,np.float32); ID=np.full(fterr.shape,-1,np.int32)
+    for i,b in enumerate(blds):
+        top=b["top"]
+        if b["plot"]=="8001" and scen=="low": top=b["ground"]+20
+        P=np.array(b["poly"].exterior.coords); px=(P[:,0]-FX0)/FR; py=(FY1-P[:,1])/FR
+        m=np.zeros(fterr.shape,np.uint8); cv2.fillPoly(m,[np.c_[px,py].round().astype(np.int32)],1)
+        s=(m>0)&(top>Hb); Hb[s]=top; ID[s]=i
+    return Hb,ID
+RAST={s:rasterize(allb,s) for s in ("max","low")}
+print("raster done",time.time()-t0,flush=True)
+Dfine=np.arange(1.0,3000,2.0); Dcoarse=np.arange(3000,20000,10.0); D=np.r_[Dfine,Dcoarse]; nF=len(Dfine)
+drop=(D**2)/(2*6371000)*0.87
+def sample_rays(o,az):
+    u=np.c_[np.sin(np.radians(az)),np.cos(np.radians(az))]
+    PX=o[0]+u[:,0:1]*D[None,:]; PY=o[1]+u[:,1:2]*D[None,:]
+    fx=((PX[:,:nF]-FX0)/FR).astype(int); fy=((FY1-PY[:,:nF])/FR).astype(int)
+    ok=(fx>=0)&(fx<fterr.shape[1])&(fy>=0)&(fy<fterr.shape[0])
+    fxc=np.clip(fx,0,fterr.shape[1]-1); fyc=np.clip(fy,0,fterr.shape[0]-1)
+    cx=np.clip(((PX-X0c)/cres).astype(int),0,coarse.shape[1]-1); cy=np.clip(((Y1c-PY)/cres).astype(int),0,coarse.shape[0]-1)
+    Tc=coarse[cy,cx].copy()
+    Tc[:,:nF]=np.where(ok,fterr[fyc,fxc],Tc[:,:nF])
+    return dict(T=Tc,SEA=sea[cy,cx],BAY=bay_mask[cy,cx],fxc=fxc,fyc=fyc,ok=ok)
+def eval_rays(S,Hb,ID,own_ids,z):
+    T=S["T"]
+    hb=np.where(S["ok"],Hb[S["fyc"],S["fxc"]],0); idm=np.where(S["ok"],ID[S["fyc"],S["fxc"]],-1)
+    own=np.isin(idm,own_ids)
+    H=np.c_[np.maximum(T[:,:nF],np.where(own,0,hb)),T[:,nF:]]
+    ang=(H-drop[None,:]-z)/D[None,:]; ang[:,:nF][own]=-9
+    M=np.maximum.accumulate(ang,axis=1); Mprev=np.c_[np.full((len(ang),1),-9),M[:,:-1]]
+    seaang=(0-drop[None,:]-z)/D[None,:]
+    seavis=S["SEA"]&(seaang>Mprev)
+    sea_any=seavis.any(1); has_sea=S["SEA"].any(1)
+    angT=(T-drop[None,:]-z)/D[None,:]
+    carm=((T>100)&(angT>=Mprev)&(D[None,:]<9000)).any(1)
+    first_sea=np.argmax(S["SEA"],axis=1); blk=[]
+    for r in np.where(has_sea&~sea_any)[0]:
+        k=first_sea[r]; j=np.argmax(ang[r,:k]) if k>0 else 0
+        blk.append(int(idm[r,j]) if j<nF else -2)
+    tallb=(idm>=0)&(~own)&(hb>z)
+    nd=np.where(tallb.any(1),D[np.argmax(tallb,axis=1)],np.inf)
+    nid=np.where(tallb.any(1),idm[np.arange(len(idm)),np.argmax(tallb,axis=1)],-1)
+    anyb=(idm>=0)&(~own)
+    nda=np.where(anyb.any(1),D[np.argmax(anyb,axis=1)],np.inf)
+    nida=np.where(anyb.any(1),idm[np.arange(len(idm)),np.argmax(anyb,axis=1)],-1)
+    return dict(sea=sea_any,carmel=carm,blk=blk,near=nd,nid=nid,neara=nda,nida=nida)
+TOWER_APTS={
+ "209":{"A6":("NW","N"),"B5":("NE","N"),"C3":("SW","W"),"D4":("SE","E")},
+ "212":{"A6":("NW","N"),"B5":("NE","N"),"C3":("SW","W"),"D4":("SE","E")},
+ "210":{"A6":("NW","W"),"B5":("SW","W"),"C3":("NE","N"),"D4":("SE","S")},
+ "213":{"B5":("NW","W"),"A6":("SW","W"),"D4":("NE","N"),"C3":("SE","S")},
+ "221E":{"B5":("NW","W"),"A6":("SW","W"),"D4":("NE","N"),"C3":("SE","S")},
+ "221W":{"A6":("NW","W"),"B5":("SW","W"),"C3":("NE","N"),"D4":("SE","S")},
+}
+def tid(plot): return [i for i,b in enumerate(bj) if b["plot"]==plot and b["kind"]=="tower"]
+tower_idx={k:tid(k)[0] for k in ("209","212","210","213")}
+t221=sorted(tid("221"),key=lambda i:bj[i]["poly"].centroid.x); tower_idx["221W"],tower_idx["221E"]=t221
+DIRS={"N":0,"E":90,"S":180,"W":270}
+def corner_points(poly,corner,off=1.0):
+    minx,miny,maxx,maxy=poly.bounds; w=maxx-minx; h=maxy-miny; pts={}
+    for d in (corner[0],corner[1]):
+        if d=="N": pts[d]=(minx+(0.25 if "W" in corner else 0.75)*w, maxy+off)
+        if d=="S": pts[d]=(minx+(0.25 if "W" in corner else 0.75)*w, miny-off)
+        if d=="W": pts[d]=(minx-off, miny+(0.75 if "N" in corner else 0.25)*h)
+        if d=="E": pts[d]=(maxx+off, miny+(0.75 if "N" in corner else 0.25)*h)
+    return pts
+def eye(b,f): return b["ground"]+4.5+(f-1)*3.15+1.6
+FLOORS=list(range(1,26)); HALF=50
+def pname(i):
+    if i==-2: return "רכס/טופוגרפיה רחוקה"
+    if i<0: return "שטח קרוב"
+    if i>=nB: return "בניין קיים מחוץ לשכונה"
+    return allb[i]["plot"]
+def apt_eval(key,apt,scen):
+    bi=tower_idx[key]; b=bj[bi]; corner,balc=TOWER_APTS[key][apt]; Hb,ID=RAST[scen]
+    pts=corner_points(b["poly"],corner); res={}
+    per={}
+    for d,pt in pts.items():
+        az=(DIRS[d]+np.arange(-HALF,HALF+1,1.0))%360; S=sample_rays(pt,az); per[d]={}
+        front=np.abs(((az-DIRS[d]+180)%360)-180)<=20
+        for f in FLOORS:
+            R=eval_rays(S,Hb,ID,[bi],eye(b,f)); nr=R["near"][front]; ni=R["nid"][front]
+            fin=np.isfinite(nr)
+            per[d][f]=dict(az=az,sea=R["sea"],carm=R["carmel"],blk=R["blk"],
+                near=(round(float(np.median(nr))) if np.isfinite(np.median(nr)) else None),
+                near_who=(Counter(pname(x) for x in ni[fin]).most_common(1)[0][0] if fin.any() else None),
+                neara=(round(float(np.median(R["neara"][front]))) if np.isfinite(np.median(R["neara"][front])) else None),
+                neara_who=(Counter(pname(x) for x in R["nida"][front] if x>=0).most_common(1)[0][0] if (R["nida"][front]>=0).any() else None))
+    for f in FLOORS:
+        sa=set(); ca=set(); bl=Counter()
+        for d,R in per.items():
+            r=R[f]; sa|=set(r["az"][r["sea"]].tolist()); ca|=set(r["az"][r["carm"]].tolist()); bl.update(pname(x) for x in r["blk"])
+        res[f]=dict(sea=len(sa),carmel=len(ca),balc_sea=int(per[balc][f]["sea"].sum()),
+            sea_az=[int(a) for a in sorted(sa)],
+            near={d:per[d][f]["near"] for d in per},near_who={d:per[d][f]["near_who"] for d in per},
+            neara={d:per[d][f]["neara"] for d in per},neara_who={d:per[d][f]["neara_who"] for d in per},
+            blk=[k for k,v in bl.most_common(3)])
+    return res,pts
+results={}; cams={}
+for scen in ("max","low"):
+    for key in TOWER_APTS:
+        for apt in TOWER_APTS[key]:
+            r,pts=apt_eval(key,apt,scen); results[f"{scen}|{key}|{apt}"]=r
+            cams[f"{key}|{apt}"]=dict(pts={d:[round(p[0]-OX,2),round(p[1]-OY,2)] for d,p in pts.items()},corner=TOWER_APTS[key][apt][0],balc=TOWER_APTS[key][apt][1],ground=bj[tower_idx[key]]["ground"])
+    print("scen",scen,"done",round(time.time()-t0),flush=True)
+json.dump(dict(results=results,cams=cams,tower_idx={k:bj[v]["id"] for k,v in tower_idx.items()},
+    method="eye=ground+4.5+(f-1)*3.15+1.6; rays ±50° around each facade normal from points 1 m outside the facade; sea = sea pixel visible above all buildings/terrain; near = median distance to first building taller than eye within ±20° of normal"),
+    open(OUT+("tower_views_v2_base.json" if NOCORR else "tower_views_v2.json"),"w"),ensure_ascii=False)
+if NOCORR: sys.exit(0)
+# ---------- terrain meshes for the web page ----------
+def grid(x0,x1,y0,y1,st):
+    xs=np.arange(x0,x1+st/2,st); ys=np.arange(y0,y1+st/2,st)
+    XX,YY=np.meshgrid(xs+OX,ys+OY); Z=s_any(XX,YY).reshape(XX.shape)
+    # sea mask from coarse grid where inside it
+    cx=((XX-X0c)/cres).astype(int); cy=((Y1c-YY)/cres).astype(int)
+    ins=(cx>=0)&(cx<coarse.shape[1])&(cy>=0)&(cy<coarse.shape[0])
+    sm=np.zeros(Z.shape,bool); sm[ins]=sea[cy[ins],cx[ins]]
+    sm|=(~ins)&(Z<=0.3)
+    Z=np.where(sm,-4.0,np.maximum(Z,0.6))
+    return dict(x0=x0,y0=y0,step=st,nx=len(xs),ny=len(ys)),Z
+near_m,Zn=grid(-2400,2400,-2000,2400,25)
+far_m,Zf=grid(-9000,13000,-11000,10600,150)
+# lower far mesh under near region so near mesh wins
+XXf,YYf=np.meshgrid(np.arange(far_m["nx"])*150+far_m["x0"],np.arange(far_m["ny"])*150+far_m["y0"])
+inner=(XXf>-2300)&(XXf<2300)&(YYf>-1900)&(YYf<2300)
+Zf=np.where(inner&(Zf>0),Zf-25,Zf)
+buf=np.r_[np.round(Zn*10).astype(np.int16).ravel(),np.round(Zf*10).astype(np.int16).ravel()]
+open(W+"site/terrain.bin","wb").write(buf.tobytes())
+json.dump(dict(near=near_m,far=far_m),open(W+"site/terrain_meta.json","w"))
+print("terrain",Zn.shape,Zf.shape,round(float(Zf.max())),"bytes",buf.nbytes,round(time.time()-t0),flush=True)
