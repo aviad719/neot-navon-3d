@@ -518,10 +518,15 @@ label('צפון ↑',0,1500,60,50,'#000');
 // friend marker: Almogim plot 215, building C14, floor 2, apt 6 (no personal details)
 (function(){const b=data.buildings.find(x=>x.id==='B215_45'); if(!b) return;
   const [cx,cy]=cen(b.poly); const fh=(b.pr&&b.pr.fh)||3.1; const fl=2; const z=b.g+(fl-0.5)*fh; const col='#7b2cbf';
-  label('C14 \u00b7 \u05e7\u05d5\u05de\u05d4 2 \u00b7 \u05d3\u05d9\u05e8\u05d4 6',cx,cy,b.top+24,46,col,'215');
-  const g2=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(cx,b.top,-cy),new THREE.Vector3(cx,b.top+22,-cy)]);
+  const txt='C14 \u00b7 \u05e7\u05d5\u05de\u05d4 2 \u00b7 \u05d3\u05d9\u05e8\u05d4 6';
+  const cv=document.createElement('canvas'); const c0=cv.getContext('2d'); c0.font='bold 34px Arial'; c0.direction='rtl';
+  const w=c0.measureText(txt).width+34; cv.width=w; cv.height=52;
+  const c2=cv.getContext('2d'); c2.fillStyle=col; c2.fillRect(0,0,w,52); c2.font='bold 34px Arial'; c2.direction='rtl'; c2.fillStyle='#fff'; c2.textBaseline='middle'; c2.textAlign='center'; c2.fillText(txt,w/2,28);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,fog:false})); sp.position.set(cx,b.top+26,-cy); sp.renderOrder=8; scene.add(sp);
+  sp.userData={w,h:52,plot:'215',geo:false}; sprites.push(sp);
+  const g2=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(cx,z,-cy),new THREE.Vector3(cx,b.top+24,-cy)]);
   const ln=new THREE.Line(g2,new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.9})); ln.renderOrder=8; scene.add(ln);
-  const m=new THREE.Mesh(new THREE.SphereGeometry(2.2,14,10),new THREE.MeshBasicMaterial({color:col,depthTest:false})); m.position.set(cx,z,-cy); m.renderOrder=9; scene.add(m);})();
+  const m=new THREE.Mesh(new THREE.SphereGeometry(2.6,14,10),new THREE.MeshBasicMaterial({color:col,depthTest:false})); m.position.set(cx,z,-cy); m.renderOrder=9; scene.add(m);})();
 function setLabelMode(eye){sprites.forEach(sp=>{const u=sp.userData; sp.material.sizeAttenuation=!eye; sp.material.depthTest=eye&&!u.geo; sp.material.needsUpdate=true;
   if(eye){const s=u.geo?0.045:0.026; sp.scale.set(u.w/u.h*s,s,1);} else sp.scale.set(u.w/3.6,u.h/3.6,1);});}
 setLabelMode(false);
