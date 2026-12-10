@@ -515,8 +515,8 @@ const TW={'209':'209','210':'210','212':'212','213':'213','221W':'221 מערבי
 label('ים',-2600,300,40,60,'#1d3557'); label('ים',-2200,3500,40,60,'#1d3557');
 label('כרמל',tmeta.carmel[0],tmeta.carmel[1],tmeta.carmel[2]+40,60,'#2d6a4f');
 label('צפון ↑',0,1500,60,50,'#000');
-// friend marker: Almogim plot 215, building C14, floor 2, apt 6 (no personal details)
-(function(){const b=data.buildings.find(x=>x.id==='B215_45'); if(!b) return;
+// friend marker (only shown with #unit=C14-2-6 in URL fragment): Almogim plot 215, building C14, floor 2, apt 6 (no personal details)
+(function(){if(!/(^|[#&])unit=C14-2-6(&|$)/.test(location.hash)) return; const b=data.buildings.find(x=>x.id==='B215_45'); if(!b) return;
   const [cx,cy]=cen(b.poly); const fh=(b.pr&&b.pr.fh)||3.1; const fl=2; const z=b.g+(fl-0.5)*fh; const col='#7b2cbf';
   const txt='C14 \u00b7 \u05e7\u05d5\u05de\u05d4 2 \u00b7 \u05d3\u05d9\u05e8\u05d4 6';
   const cv=document.createElement('canvas'); const c0=cv.getContext('2d'); c0.font='bold 34px Arial'; c0.direction='rtl';
