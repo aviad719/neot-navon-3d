@@ -19,7 +19,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 </head><body>
 <div id="top"><a id="back" href="./#unit=C14-2-6">‹ למפה</a><div><b>שמורת אלמוגים · מגרש 215 · בניין C14 · קומה 2 · דירה 6</b><small>דגם T-T5.5J · 5.5 חדרים · 133.4 מ״ר + מרפסת 34.8 מ״ר</small></div></div>
 <div id="note">הדמיה בסיסית שנבנתה משרטוט המכר של היזם: קירות וחלונות בלבד, בלי ריהוט. אינה מחייבת. <a href="https://almogim.co.il/wp-content/uploads/2026/11/637-ALL_M215_%D7%9E%D7%9B%D7%A8-637-215-C14-2-3-4-T-T5.5J-50-haifa.pdf" target="_blank" rel="noopener">תשריט המכר המקורי</a></div>
-<div id="bar"><button id="b3d" class="on">מבט משופע</button><button id="btop">מלמעלה</button><button id="bwall">קירות נמוכים</button><button id="blab" class="on">שמות חדרים</button><button id="beye">בתוך הדירה</button></div>
+<div id="bar"><button id="b3d" class="on">מבט משופע</button><button id="btop">מלמעלה</button><button id="bwall" class="on">קירות מלאים</button><button id="blab" class="on">שמות חדרים</button><button id="beye">בתוך הדירה</button></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -28,12 +28,12 @@ const H=2.7;
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0xdfe9f2);
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.05,500);
 const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x9a9384,1.35));
+scene.add(new THREE.HemisphereLight(0xffffff,0xbdb6a6,1.9));
 const sun=new THREE.DirectionalLight(0xfff2dd,1.6); sun.position.set(-6,14,-4); scene.add(sun);
 const mat=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
-const mWall=mat(0xf1ece2), mTop=mat(0xcfc7b8), mFloor=mat(0xc8a679,{side:THREE.DoubleSide}), mWet=mat(0xb8c7d1,{side:THREE.DoubleSide}), mTer=mat(0x9aa0a6,{side:THREE.DoubleSide}), mBal=mat(0xd9d2c4,{side:THREE.DoubleSide}), mGlass=new THREE.MeshLambertMaterial({color:0x8cc4e8,transparent:true,opacity:.35,side:THREE.DoubleSide});
+const mWall=mat(0xfaf6ee), mTop=mat(0xcfc7b8), mFloor=mat(0xc8a679,{side:THREE.DoubleSide}), mWet=mat(0xb8c7d1,{side:THREE.DoubleSide}), mTer=mat(0x9aa0a6,{side:THREE.DoubleSide}), mBal=mat(0xd9d2c4,{side:THREE.DoubleSide}), mGlass=new THREE.MeshLambertMaterial({color:0x8cc4e8,transparent:true,opacity:.35,side:THREE.DoubleSide});
 const wallG=new THREE.Group(), labG=new THREE.Group(); scene.add(wallG,labG);
-let wallH=H;
+let wallH=1.3;
 function box(x0,z0,x1,z1,y0,y1,m){const w=Math.abs(x1-x0),d=Math.abs(z1-z0); if(w<0.01||d<0.01) return null; const g=new THREE.BoxGeometry(w,y1-y0,d); const mesh=new THREE.Mesh(g,[m,m,m===mWall?mTop:m,m,m,m]); mesh.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); return mesh;}
 const walls=[];
 function addWalls(){ walls.length=0; wallG.clear();
@@ -71,10 +71,10 @@ view3d();
 const $=id=>document.getElementById(id);
 function setOn(id){for(const k of ['b3d','btop','beye']) $(k).classList.toggle('on',k===id);}
 $('b3d').onclick=()=>{view3d();setOn('b3d');}; $('btop').onclick=()=>{viewTop();setOn('btop');}; $('beye').onclick=()=>{viewEye();setOn('beye'); if(wallH<H){} };
-$('bwall').onclick=e=>{wallH=wallH===H?1.2:H; e.target.classList.toggle('on',wallH!==H); e.target.textContent=wallH===H?'קירות נמוכים':'קירות מלאים'; addWalls();};
+$('bwall').onclick=e=>{wallH=wallH===H?1.3:H; e.target.classList.toggle('on',wallH!==H); e.target.textContent=wallH===H?'קירות נמוכים':'קירות מלאים'; addWalls();};
 $('blab').onclick=e=>{labG.visible=!labG.visible; e.target.classList.toggle('on',labG.visible);};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);});
-const q=new URLSearchParams(location.search); if(q.get('v')==='top') {viewTop();setOn('btop');} if(q.get('v')==='eye'){viewEye();setOn('beye');} if(q.get('low')==='1'){wallH=1.2; addWalls();}
+const q=new URLSearchParams(location.search); if(q.get('v')==='top') {viewTop();setOn('btop');} if(q.get('v')==='eye'){viewEye();setOn('beye');} if(q.get('full')==='1'){wallH=H; addWalls(); $('bwall').textContent='קירות נמוכים'; $('bwall').classList.remove('on');}
 renderer.setAnimationLoop(()=>{controls.update(); renderer.render(scene,camera);});
 window.__apt={camera,controls,scene};
 </script></body></html>
