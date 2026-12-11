@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon-32.png"><meta name="robots" content="noindex">
 <title>דירה בתלת־ממד · הדמיה עם ריהוט</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#dfe9f2;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#16324f}
@@ -15,12 +15,21 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none}
 #bar a.go{background:#2a9d8f;color:#fff;border-color:#2a9d8f}
 #note{position:fixed;bottom:58px;right:10px;left:10px;text-align:center;font-size:11.5px;color:#34506b;z-index:4;pointer-events:none;text-shadow:0 0 4px #fff,0 0 4px #fff}
 #note a{pointer-events:auto;color:#1d4e7a}
+#bar button,#bar a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+#note{bottom:64px}
+#catalog{box-sizing:border-box;width:min(520px,calc(100vw - 24px));max-height:84dvh;border:1px solid #c5d3e0;border-radius:18px;padding:18px;color:#16324f;box-shadow:0 20px 80px #142a4555}
+#catalog::backdrop{background:#142a4577}#catalog header{display:flex;justify-content:space-between;gap:8px}#catalog h1{font-size:22px;margin:0}#catalog p{font-size:14px;margin:6px 0 12px;line-height:1.5}#catalog-items{display:grid;gap:8px}.product{border:1px solid #d6e2eb;border-radius:10px;padding:9px 11px;display:grid;gap:4px}.product small{color:#435e75}.product a{font-size:13px;color:#1d4e7a;display:inline-flex;align-items:center;min-height:44px}.product div{display:flex;align-items:center;justify-content:space-between;gap:8px}#catalog button,#walk-controls button,#walk-controls select{font:inherit;color:#16324f;border:1px solid #c5d3e0;background:#fff;border-radius:9px;padding:6px 10px;min-height:44px}#catalog button[aria-pressed=true]{background:#1d4e7a;color:white}#catalog-reset{margin-top:10px}#furn-status,#walk-controls{position:fixed;z-index:6;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;box-shadow:0 2px 8px #0002;box-sizing:border-box}#furn-status{top:62px;padding:6px 10px;font-size:13px;white-space:nowrap}#walk-controls:not([hidden]){bottom:86px;display:flex;justify-content:center;gap:3px;padding:3px;max-width:calc(100vw - 14px);width:max-content}#walk-controls select{max-width:110px}body.walking #note{display:none}#bar button:focus-visible,#bar a:focus-visible,#catalog button:focus-visible,#catalog a:focus-visible,#walk-controls :focus-visible{outline:3px solid #168276;outline-offset:2px}
+@media(max-width:570px){#bar{padding:6px;gap:4px}#bar button,#bar a{font-size:12px;padding:4px 6px}#top b{font-size:13px}#top small{font-size:11px}#note{bottom:107px;font-size:10.5px}#walk-controls:not([hidden]){bottom:109px}#walk-controls button,#walk-controls select{font-size:12px;padding-inline:6px}}
+#note{bottom:calc(var(--bar-height,60px) + 6px)}#walk-controls:not([hidden]){bottom:calc(var(--bar-height,60px) + 7px)}
+#bar [hidden]{display:none}#back{flex:none;white-space:nowrap}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="top"><a id="back" href="./#unit=C14-2-6">‹ למפה</a><div><b>שמורת אלמוגים · מגרש 215 · בניין C14 · קומה 2 · דירה 6</b><small>דגם T-T5.5J · 5.5 חדרים · 133.4 מ״ר + מרפסת 34.8 מ״ר</small></div></div>
-<div id="note">הדמיה שנבנתה משרטוט המכר של היזם: קירות, חלונות, גרמושקה וריהוט בסיסי כפי שמופיע בתשריט. אינה מחייבת. <a href="https://almogim.co.il/wp-content/uploads/2026/11/637-ALL_M215_%D7%9E%D7%9B%D7%A8-637-215-C14-2-3-4-T-T5.5J-50-haifa.pdf" target="_blank" rel="noopener">תשריט המכר המקורי</a></div>
-<div id="bar"><button id="b3d" class="on">מבט משופע</button><button id="btop">מלמעלה</button><button id="bwall" class="on">קירות מלאים</button><button id="bfur" class="on">ריהוט</button><button id="blab" class="on">שמות חדרים</button><button id="beye">בתוך הדירה</button><a id="bbalc" class="go" href="./#unit=C14-2-6&amp;balc=1">🌳 מבט מהמרפסת</a></div>
+<div id="note">הדמיה שנבנתה משרטוט המכר של היזם: הקירות והפתחים מבוססים על תשריט המכר. ריהוט ופתרונות התאמה להמחשה בלבד. <a href="https://almogim.co.il/wp-content/uploads/2026/11/637-ALL_M215_%D7%9E%D7%9B%D7%A8-637-215-C14-2-3-4-T-T5.5J-50-haifa.pdf" target="_blank" rel="noopener">תשריט המכר המקורי</a></div>
+<div id="bar"><button id="b3d" class="on">מבט משופע</button><button id="btop">מלמעלה</button><button id="bwall" class="on">קירות מלאים</button><button id="bfur" class="on">ריהוט</button><button id="bcatalog" aria-haspopup="dialog" aria-expanded="false">קטלוג איקאה</button><button id="blab" class="on">שמות חדרים</button><button id="beye">בתוך הדירה</button><a id="bbalc" class="go" href="./#unit=C14-2-6&amp;balc=1">מבט מהמרפסת</a></div>
+<dialog id="catalog" aria-labelledby="catalog-title"><header><div><h1 id="catalog-title">ריהוט מקטלוג איקאה</h1><p>מוצרים אמיתיים במידות הקטלוג. המודלים הם המחשה, לא קבצים רשמיים של איקאה.</p></div><form method="dialog"><button id="catalog-close" aria-label="סגירה">×</button></form></header><div id="catalog-items"></div><button id="catalog-reset">חזרה לריהוט שבתכנית</button><p id="catalog-status" role="status"></p></dialog><div id="walk-controls" hidden aria-label="תנועה בסיור"><button data-step="-1">אחורה</button><button data-step="1">קדימה</button><button data-turn="-1" aria-label="פנייה שמאלה">↶</button><button data-turn="1" aria-label="פנייה ימינה">↷</button><select id="room-jump" aria-label="מעבר לחדר"></select></div><div id="furn-status" role="status" hidden></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -46,7 +55,7 @@ function addWalls(){ walls.length=0; wallG.clear();
   for(const w of D.wins){const [x0,z0,x1,z1,ty]=w; const xa=Math.min(x0,x1),xb=Math.max(x0,x1),za=Math.min(z0,z1),zb=Math.max(z0,z1);
     const horiz=(xb-xa)>(zb-za);
     if(ty==='door'){
-      // gramushka: sliding door, one fixed sash + one sliding sash parked in front of it, half the opening open
+      // Balcony sliding door, one fixed sash + one sliding sash parked in front of it, half the opening open
       const zf0=za-0.01, zf1=zb+0.01, zc=(zf0+zf1)/2, top=Math.min(2.21,wallH);
       const postL=box(xa,zf0,xa+0.06,zf1,0,top,mAlu); if(postL) wallG.add(postL);
       const postR=box(xb-0.06,zf0,xb,zf1,0,top,mAlu); if(postR) wallG.add(postR);
@@ -99,7 +108,7 @@ for(const w of D.wet) scene.add(poly(w,mWet,0.004));
 addWalls();
 // ---- furniture, as drawn in the sales plan ----
 const FST={counter:[.9,0xb7c0c7],hob:[.93,0x3c4147],sink:[.91,0xaebfca],tall:[2.05,0xcbb593],dtable:[.74,0xba8f60],chair:[.46,0x9db0c0],rug:[.03,0xd9b8a6],sofa:[.42,0x8aa9bf],ctable:[.38,0xa9805a],tv:[.5,0x8a939b],bed:[.5,0xdfd7ca],night:[.5,0xba8f60],desk:[.74,0xba8f60],tub:[.55,0xf2f4f5],wc:[.42,0xf2f4f5],vanity:[.85,0xe8ecee],shower:[.14,0xcfd8dc],column:[H,0xb9b2a6]};
-function addFurn(){furG.clear();
+function addFurnFallback(){furG.clear();
  for(const f of (D.furn||[])){const t=f[0].replace(/[12]$/,'');const st=FST[t]||[.5,0x999999];const x0=Math.min(f[1],f[3]),x1=Math.max(f[1],f[3]),z0=Math.min(f[2],f[4]),z1=Math.max(f[2],f[4]);
   const m=box(x0,z0,x1,z1,0,st[0],mat(st[1])); if(m) furG.add(m);
   if(t==='sofa'){const bk=f[0]==='sofa_w'?box(x0,z0,x0+0.24,z1,st[0],0.8,mat(0x7d9db5)):box(x0,z0,x1,z0+0.24,st[0],0.8,mat(0x7d9db5)); if(bk) furG.add(bk);}
@@ -107,7 +116,121 @@ function addFurn(){furG.clear();
   if(t==='bed'){const p=box(x1-0.42,z0+0.12,x1-0.1,z1-0.12,0.34,0.47,mat(0xf5f2ea)); if(p) furG.add(p);}
   if(t==='tv'){const p=box(x0,z0+0.15,x0+0.07,z1-0.15,0.5,1.35,mat(0x2f353b)); if(p) furG.add(p);}
  }}
-addFurn();
+addFurnFallback();
+
+function createF13(THREE, BASE){
+  const W=window; W.__F13J=W.__F13J||{};
+  W.__f13=(name,b64)=>{const cb=W.__F13J[name]; if(cb){delete W.__F13J[name]; cb(b64);}};
+  const B64=s=>{const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u;};
+  const jp={}; function jsonp(name){return jp[name]||(jp[name]=new Promise((res,rej)=>{W.__F13J[name]=res; const s=document.createElement('script'); s.src=BASE+name+'.js'; s.async=true; const abort=()=>{delete W.__F13J[name]; delete jp[name]; rej(new Error('load '+name));}; const timer=setTimeout(abort,12000); W.__F13J[name]=v=>{clearTimeout(timer);res(v);}; s.onerror=()=>{clearTimeout(timer);abort();}; document.head.appendChild(s);}));}
+  let libs=null; const getLibs=()=>libs||(libs=Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/utils/BufferGeometryUtils.js')]).then(([g,m,u])=>{const L=new g.GLTFLoader(); L.setMeshoptDecoder(m.MeshoptDecoder); return {L,U:u};}));
+  // matcaps (generated, no files): soft studio light from upper left, warm key + cool fill
+  function matcap(kind){const S=256, cv=document.createElement('canvas'); cv.width=cv.height=S; const c=cv.getContext('2d'); const im=c.createImageData(S,S); const d=im.data;
+    const L1=[-0.45,0.62,0.64], L2=[0.6,0.2,0.77]; const n1=Math.hypot(...L1), n2=Math.hypot(...L2); const spec=kind==='gloss'?1:kind==='satin'?0.35:0.0, sp=kind==='gloss'?40:14;
+    for(let y=0;y<S;y++) for(let x=0;x<S;x++){const nx=(x+0.5)/S*2-1, ny=1-(y+0.5)/S*2; let r2=nx*nx+ny*ny; const i=(y*S+x)*4; if(r2>1) r2=1; const nz=Math.sqrt(1-r2);
+      const dl=Math.max(0,(nx*L1[0]+ny*L1[1]+nz*L1[2])/n1), df=Math.max(0,(nx*L2[0]+ny*L2[1]+nz*L2[2])/n2);
+      const hem=0.5+0.5*ny; let v=0.40+0.52*dl+0.12*df+0.10*hem; // diffuse
+      // specular (reflection of key light, view along z)
+      const rz=2*nz*nz-1, rx=2*nz*nx, ry=2*nz*ny; const sd=Math.max(0,(rx*L1[0]+ry*L1[1]+rz*L1[2])/n1); const s=spec*Math.pow(sd,sp);
+      const rim=kind==='gloss'?0.10*Math.pow(1-nz,3):0;
+      d[i]=Math.min(255,255*(v*1.00+s+rim)); d[i+1]=Math.min(255,255*(v*0.985+s+rim)); d[i+2]=Math.min(255,255*(v*0.955+s+rim*1.1)); d[i+3]=255;}
+    c.putImageData(im,0,0); const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t;}
+  const MC={}; const mc=k=>MC[k]||(MC[k]=matcap(k));
+  // shared textures for parametric/Kenney models (Poly Haven CC0 textures, 256 px)
+  const TEXP={}; function tex(name){return TEXP[name]||(TEXP[name]=jsonp('t_'+name).then(b64=>new Promise(res=>{const url=URL.createObjectURL(new Blob([B64(b64)],{type:'image/jpeg'})); new THREE.TextureLoader().load(url,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping; res(t);},undefined,()=>res(null));})));}
+  // named material library: c = tint, t = texture, s = tile size (m), m = matcap
+  const LIB={wood_oak:{c:'#f6efe6',t:'oak',s:0.9,m:'satin'}, wood_walnut:{c:'#ffffff',t:'walnut',s:0.9,m:'satin'},
+    fab_sofa:{c:'#c9c2b6',t:'boucle',s:0.35,m:'matte',n:1}, fab_sofa2:{c:'#d3ccc0',t:'boucle',s:0.35,m:'matte',n:1}, fab_head:{c:'#9aa0a6',t:'jersey',s:0.3,m:'matte',n:1},
+    fab_linen:{c:'#ffffff',t:'linen',s:0.4,m:'matte',n:1}, fab_duvet:{c:'#eef1f3',t:'linen',s:0.4,m:'matte',n:1}, fab_throw:{c:'#c49a78',t:'jersey',s:0.25,m:'matte',n:1}, fab_seat:{c:'#c8c1b6',t:'jersey',s:0.25,m:'matte',n:1},
+    white_matte:{c:'#f7f5f0',m:'satin'}, white_gloss:{c:'#f6f6f4',m:'gloss'}, counter:{c:'#e2ded8',t:'granite',s:0.8,m:'satin'}, steel:{c:'#bfc4c8',m:'gloss'}, steel_dark:{c:'#5f6468',m:'gloss'},
+    chrome:{c:'#e4e6e8',m:'gloss'}, metal_black:{c:'#2b2b2c',m:'satin'}, black_glass:{c:'#0e0f11',m:'gloss'}, tv_screen:{c:'#090a0c',m:'gloss'}, ceramic:{c:'#fbfbfa',m:'gloss'}, ceramic_in:{c:'#eef0f0',m:'gloss'},
+    mirror:{c:'#cdd6dc',m:'gloss'}, glass:{c:'#dbe9ef',m:'gloss',o:0.28}};
+  const MAT={}; async function libMat(name){ if(MAT[name]) return MAT[name]; const L=LIB[name]||{c:'#dddddd',m:'satin'};
+    const m=new THREE.MeshMatcapMaterial({color:new THREE.Color(L.c),matcap:mc(L.m)}); if(L.o){m.transparent=true; m.opacity=L.o; m.depthWrite=false; m.side=THREE.DoubleSide;}
+    if(L.t){const [d,n]=await Promise.all([tex(L.t+'_diff'),L.n?tex(L.t+'_nor'):null]); if(d){const t=d.clone(); t.needsUpdate=true; t.colorSpace=THREE.SRGBColorSpace; t.repeat.set(1/L.s,1/L.s); m.map=t;} if(n){const t=n.clone(); t.needsUpdate=true; t.repeat.set(1/L.s,1/L.s); m.normalMap=t; m.normalScale=new THREE.Vector2(0.6,0.6);}}
+    return MAT[name]=m;}
+  function toFloat(g){for(const k of Object.keys(g.attributes)){const a=g.attributes[k]; if(a.isInterleavedBufferAttribute||!(a.array instanceof Float32Array)||a.normalized){const n=a.count,s=a.itemSize,o=new Float32Array(n*s); for(let i=0;i<n;i++){o[i*s]=a.getX(i); if(s>1)o[i*s+1]=a.getY(i); if(s>2)o[i*s+2]=a.getZ(i); if(s>3)o[i*s+3]=a.getW(i);} g.setAttribute(k,new THREE.BufferAttribute(o,s));}} return g;}
+  // models: key -> {parts:[{g,m}], nat:[w,h,d]}
+  const MODEL={}, MP={}; const YAW={};
+  function model(key){return MP[key]||(MP[key]=Promise.all([jsonp('m_'+key),getLibs()]).then(async ([b64,{L,U}])=>{const u=B64(b64); const gl=await L.parseAsync(u.buffer,'');
+    gl.scene.updateMatrixWorld(true); const by={}; const ms=[]; gl.scene.traverse(o=>{if(o.isMesh) ms.push(o);});
+    for(const o of ms){let g=toFloat(o.geometry.clone()); g.applyMatrix4(o.matrixWorld); for(const k of Object.keys(g.attributes)) if(!['position','normal','uv'].includes(k)) g.deleteAttribute(k); if(!g.attributes.normal) g.computeVertexNormals();
+      if(g.index) g=g.toNonIndexed(); const mn=o.material.name||'x'; (by[mn]=by[mn]||{gs:[],src:o.material}).gs.push(g);}
+    const parts=[]; for(const [mn,v] of Object.entries(by)){const hasUV=v.gs.every(g=>g.attributes.uv); if(!hasUV) v.gs.forEach(g=>g.deleteAttribute('uv')); const g=v.gs.length>1?U.mergeGeometries(v.gs,false):v.gs[0];
+      let m; if(LIB[mn]) m=await libMat(mn); else {const s=v.src; m=new THREE.MeshMatcapMaterial({color:s.color?s.color.clone():new THREE.Color(1,1,1),map:s.map||null,normalMap:s.normalMap||null,matcap:mc('satin')}); if(s.normalMap) m.normalScale=new THREE.Vector2(0.7,0.7); if(s.transparent||s.alphaTest){m.transparent=s.transparent; m.alphaTest=s.alphaTest||0; m.side=THREE.DoubleSide;}}
+      parts.push({g,m});}
+    if(YAW[key]) for(const p of parts) p.g.rotateY(YAW[key]);
+    const bb=new THREE.Box3(); for(const p of parts){p.g.computeBoundingBox(); bb.union(p.g.boundingBox);} const c=bb.getCenter(new THREE.Vector3());
+    for(const p of parts){p.g.translate(-c.x,-bb.min.y,-c.z); p.g.computeBoundingSphere();}
+    const sz=bb.getSize(new THREE.Vector3()); return MODEL[key]={parts,nat:[sz.x,sz.y,sz.z]};}));}
+  // soft contact shadow under each piece
+  let shTex=null; function shadowTex(){if(shTex) return shTex; const S=64, cv=document.createElement('canvas'); cv.width=cv.height=S; const c=cv.getContext('2d'); const im=c.createImageData(S,S); const ss=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+    for(let y=0;y<S;y++) for(let x=0;x<S;x++){const u=Math.abs((x+0.5)/S*2-1), v=Math.abs((y+0.5)/S*2-1); const e=Math.max(0,u-0.62)/0.38, f=Math.max(0,v-0.62)/0.38; const dd=Math.min(1,Math.hypot(e,f)); const a=0.5*(1-ss(dd)); const i=(y*S+x)*4; im.data[i]=im.data[i+1]=im.data[i+2]=0; im.data[i+3]=Math.round(255*a);}
+    c.putImageData(im,0,0); shTex=new THREE.CanvasTexture(cv); return shTex;}
+  const _m=new THREE.Matrix4(), _q=new THREE.Quaternion(), _p=new THREE.Vector3(), _s=new THREE.Vector3(), _y=new THREE.Vector3(0,1,0);
+  // P: [{m:key, x,y,z (world, y = base), yaw, w,h,d (m; h null = keep proportion), tag}]
+  function build(P, shadows){const G=new THREE.Group(); G.name='f13'; const by={};
+    for(const p of P){const M=MODEL[p.m]; if(!M) continue; (by[p.m]=by[p.m]||[]).push(p);}
+    for(const [k,ps] of Object.entries(by)){const M=MODEL[k]; const groups={}; for(const p of ps){const t=p.tag||''; (groups[t]=groups[t]||[]).push(p);}
+      for(const [tag,pp] of Object.entries(groups)) for(const part of M.parts){const im=new THREE.InstancedMesh(part.g,part.m,pp.length); im.frustumCulled=false; im.userData.walk='furnR'; if(tag) im.userData.f13tag=tag;
+        pp.forEach((p,i)=>{const sx=p.w/M.nat[0], sz=p.d/M.nat[2]; const sy=p.h?p.h/M.nat[1]:(sx+sz)/2; _q.setFromAxisAngle(_y,p.yaw||0); _p.set(p.x,p.y,p.z); _s.set(sx,sy,sz); _m.compose(_p,_q,_s); im.setMatrixAt(i,_m);});
+        im.instanceMatrix.needsUpdate=true; if(part.m.transparent) im.renderOrder=3; G.add(im);}}
+    if(shadows&&shadows.length){const geo=new THREE.PlaneGeometry(1,1); geo.rotateX(-Math.PI/2); const mat=new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false,opacity:0.85,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
+      const im=new THREE.InstancedMesh(geo,mat,shadows.length); im.frustumCulled=false; im.renderOrder=1; im.userData.walk='furnS';
+      shadows.forEach((s,i)=>{_q.setFromAxisAngle(_y,s.yaw||0); _p.set(s.x,s.y+0.004,s.z); _s.set(s.w*1.25,1,s.d*1.25); _m.compose(_p,_q,_s); im.setMatrixAt(i,_m);}); G.add(im);}
+    return G;}
+  return {model, MODEL, build, YAW, LIB};
+}
+// Reuse the project's original/CC0 furniture meshes. Product dimensions are factual references, not asset files.
+const F13=createF13(THREE,'furn/'); F13.YAW.ctable=Math.PI/2;
+const PRODUCTS=[
+ {id:'klippan',name:'KLIPPAN',he:'ספה דו־מושבית · סלון',dims:[180,88,66],url:'https://www.ikea.com/il/he/p/klippan-2-seat-sofa-vissle-grey-s79010614/'},
+ {id:'danderyd',name:'DANDERYD / SKOGSTA',he:'שולחן ו־6 כיסאות · פינת אוכל',dims:[180,90,75],chair:[46,55,94],url:'https://www.ikea.com/il/he/p/danderyd-skogsta-table-and-6-chairs-white-acacia-s59545184/'},
+ {id:'lack',name:'LACK',he:'שולחן קפה · סלון',dims:[90,55,45],url:'https://www.ikea.com/il/he/p/lack-coffee-table-white-90449905/'},
+ {id:'lacktv',name:'LACK',he:'מזנון טלוויזיה · סלון',dims:[160,35,36],url:'https://www.ikea.com/il/he/p/lack-tv-bench-white-30498927/'},
+ {id:'alex',name:'ALEX',he:'שולחן כתיבה · חדר סמוך לסלון',dims:[100,48,76],url:'https://www.ikea.com/il/he/p/alex-desk-white-stained-oak-effect-50473558/'},
+ {id:'brimnes',name:'BRIMNES',he:'מיטה זוגית · חדר הורים',dims:[166,206,47],note:'גובה המסגרת, ללא מזרן',url:'https://www.ikea.com/il/he/p/brimnes-bed-frame-with-storage-white-luroey-s09902934/'},
+];
+const selected=new Set(PRODUCTS.map(p=>p.id)); let activeSet='ikea', furGeneration=0;
+const keep=new Set([12,37]);
+function placements(){const P=[];
+ const put=(m,x,z,w,d,h,yaw=0,y=0)=>P.push({m,x,z,w,d,h,yaw,y});
+ const rect=(i,m,h,yaw=0,shiftX=0,shiftZ=0)=>{const [,x,z,x1,z1]=D.furn[i];const w=Math.abs(x1-x),d=Math.abs(z1-z),rot=Math.abs(Math.sin(yaw))>.9;put(m,(x+x1)/2+shiftX,(z+z1)/2+shiftZ,rot?d:w,rot?w:d,h,yaw);};
+ const product=(id,m,x,z,yaw=0)=>{const [w,d,h]=PRODUCTS.find(p=>p.id===id).dims;put(m,x,z,w/100,d/100,h/100,yaw);};
+ const has=id=>selected.has(id);
+ // The sales plan's counter run uses five modules, bounded to its walls. No upper cupboard over the window.
+ for(const [i,m] of ['k_stove','k_drawer','k_door','k_sink','k_drawer'].entries())put(m,3.263+(i+.5)*.5822,6.512,.5822,.558,.91);
+ rect(3,'ward2',2.05,Math.PI/2);rect(4,'ward2',2.05,Math.PI/2);
+ if(has('danderyd')){product('danderyd','table',5.25,9.37);const [w,d,h]=PRODUCTS[1].chair;for(const z of [8.74,10]) for(const x of [4.65,5.25,5.85])put('chair',x,z,w/100,d/100,h/100,z<9?0:Math.PI);}
+ else {rect(5,'table',.74);for(let i=6;i<=11;i++){const f=D.furn[i];put('chair',(f[1]+f[3])/2,i<=8?8.78:9.96,.4,.48,.86,i<=8?0:Math.PI);}}
+ rect(13,'sofa2',.82,0,-.05,-.11);
+ if(has('klippan'))product('klippan','sofa2',5.26,13.13,-Math.PI/2);else rect(14,'sofa3',.82,-Math.PI/2);
+ if(has('lack'))product('lack','ctable',3.96,13.05,Math.PI/2);else rect(15,'ctable',.43,Math.PI/2);
+ if(has('lacktv'))product('lacktv','tvunit',1.83,13.05,Math.PI/2);else rect(16,'tvunit',.5,Math.PI/2);
+ put('tv',1.80,13.05,1.36,.14,.78,Math.PI/2,has('lacktv')?.36:.5);
+ rect(17,'bed1',.85,0);
+ if(has('alex'))product('alex','desk',8.24,13.91,Math.PI);else rect(18,'desk',.75,Math.PI);
+ rect(19,'ward3',2.18,-Math.PI/2);
+ if(has('brimnes')){product('brimnes','bed2',11.58,12.99,-Math.PI/2);}
+ else rect(20,'bed2',.9,-Math.PI/2);
+ rect(21,'night2',.52,-Math.PI/2,0,-.11);rect(22,'night2',.52,-Math.PI/2,0,.09);
+ rect(23,'ward4',2.18,Math.PI/2);rect(24,'bed1',.86,-Math.PI/2,-.05);rect(25,'desk',.75,-Math.PI/2);
+ rect(26,'ward4',2.18,Math.PI);rect(27,'ward3',2.18,0);rect(28,'bed1',.83,-Math.PI/2,-.05);
+ rect(29,'bathtub',.56,Math.PI/2);rect(30,'toilet',.79);rect(31,'vanity',1.64,Math.PI/2);rect(32,'toilet',.79);rect(33,'vanity',1.55,Math.PI);rect(34,'vanity',1.66);rect(35,'shower',1.99);rect(36,'toilet',.79,Math.PI);
+ return P;
+}
+async function renderFurniture(){const own=++furGeneration, P=placements(), keys=[...new Set(P.map(p=>p.m))]; const status=document.getElementById('furn-status'); status.hidden=false;status.textContent='טוען ריהוט תלת־ממדי…';
+ try{await Promise.all(keys.map(key=>F13.model(key))); if(own!==furGeneration)return;
+  const out=F13.build(P,P.filter(p=>!p.y));furG.clear();furG.add(out);
+  for(const i of keep){const f=D.furn[i],st=FST[f[0]];const mesh=box(f[1],f[2],f[3],f[4],0,st[0],mat(st[1]));if(mesh)furG.add(mesh);}
+  status.hidden=true;
+ }catch(e){if(own!==furGeneration)return; console.warn('C14 furniture',e);if(!furG.getObjectByName('f13'))addFurnFallback();status.textContent='טעינת הריהוט המפורט נכשלה';setTimeout(()=>{if(own===furGeneration)status.hidden=true;},6500);}
+}
+const catalog=document.getElementById('catalog'),catalogTrigger=document.getElementById('bcatalog');
+function refreshCatalog(){const list=document.getElementById('catalog-items');list.replaceChildren();for(const p of PRODUCTS){const row=document.createElement('article');row.className='product';const title=document.createElement('strong');const code=document.createElement('bdi');code.textContent=p.name;title.append(code,` · ${p.he}`);const dims=document.createElement('small');const ds=document.createElement('bdi');ds.textContent=p.dims.join(' × ');dims.append(ds,' ס״מ'+(p.chair?' (שולחן); כיסא ':'')+(p.note?` · ${p.note}`:''));if(p.chair){const c=document.createElement('bdi');c.textContent=p.chair.join(' × ');dims.append(c,' ס״מ');}const actions=document.createElement('div');const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='המוצר באיקאה';const btn=document.createElement('button');const update=()=>{const on=selected.has(p.id);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'הסר מההמחשה':'הצג בהמחשה';};update();btn.onclick=()=>{if(selected.has(p.id))selected.delete(p.id);else selected.add(p.id);activeSet=selected.size?'ikea':'plan';update();renderFurniture();document.getElementById('catalog-status').textContent=selected.has(p.id)?`${p.name} מוצג בסיור`:`${p.name} הוחלף בריהוט שבתכנית`;};actions.append(a,btn);row.append(title,dims,actions);list.append(row);}}
+catalogTrigger.onclick=()=>{catalog.showModal();catalogTrigger.setAttribute('aria-expanded','true');};catalog.addEventListener('close',()=>catalogTrigger.setAttribute('aria-expanded','false'));
+document.getElementById('catalog-reset').onclick=()=>{selected.clear();activeSet='plan';refreshCatalog();renderFurniture();document.getElementById('catalog-status').textContent='ריהוט לפי תכנית המכר מוצג בסיור';};refreshCatalog();renderFurniture();
+
 // labels
 function label(txt,x,z){const cv=document.createElement('canvas'); const c=cv.getContext('2d'); c.font='bold 38px Arial'; const w=c.measureText(txt).width+30; cv.width=w; cv.height=60; const c2=cv.getContext('2d'); c2.fillStyle='rgba(29,78,122,.88)'; c2.fillRect(0,0,w,60); c2.font='bold 38px Arial'; c2.direction='rtl'; c2.fillStyle='#fff'; c2.textAlign='center'; c2.textBaseline='middle'; c2.fillText(txt,w/2,32);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false})); const h=0.42; sp.scale.set(w/60*h,h,1); sp.position.set(x,1.1,z); sp.renderOrder=5; labG.add(sp);}
@@ -116,18 +239,46 @@ for(const l of D.labels) label(l[0],l[1],l[2]);
 const cx=7.4,cz=9.2;
 const controls=new OrbitControls(camera,renderer.domElement); controls.maxPolarAngle=Math.PI*0.495; controls.minDistance=0.5; controls.maxDistance=60; controls.target.set(cx,0,cz);
 let eye=false;
-function view3d(){eye=false; controls.enabled=true; camera.fov=50; camera.updateProjectionMatrix(); camera.position.set(cx+4,15,cz+14); controls.target.set(cx,0,cz); controls.update();}
-function viewTop(){eye=false; controls.enabled=true; camera.fov=50; camera.updateProjectionMatrix(); camera.position.set(cx,24,cz+0.5); controls.target.set(cx,0,cz); controls.update();}
-function viewEye(){eye=true; controls.enabled=true; camera.fov=70; camera.updateProjectionMatrix(); camera.position.set(4.6,1.6,14.1); controls.target.set(4.2,1.2,8.6); controls.update();}
-view3d();
+function view3d(){eye=false; syncWalk(); controls.enabled=true; camera.fov=50; camera.updateProjectionMatrix(); camera.position.set(cx+4,15,cz+14); controls.target.set(cx,0,cz); fitOverview(); controls.update();}
+function viewTop(){eye=false; syncWalk(); controls.enabled=true; camera.fov=50; camera.updateProjectionMatrix(); camera.position.set(cx,24,cz+0.5); controls.target.set(cx,0,cz); fitOverview(); controls.update();}
+function viewEye(){eye=true; syncWalk(); goRoom(0);}
 const $=id=>document.getElementById(id);
+const ROOMS=[['סלון',3.65,14.25,-.19],['כניסה',1.98,9.88,-Math.PI/2],['מטבח',4.75,7.65,0],['פינת אוכל',3.4,9.65,-Math.PI/2],['חדר הורים',10.42,12.17,-Math.PI/2],['חדר שינה ליד הסלון',7.22,12.1,Math.PI],['חדר שינה מזרחי',10.30,8.08,-Math.PI/2],['חצי חדר',10.18,5.56,-Math.PI/2],['ממ״ד',9.00,3.01,-Math.PI/2],['מרפסת',5.65,16.1,Math.PI]];
+const walkBar=$('walk-controls'), roomSelect=$('room-jump');let yaw=0,pitch=0,lastPointer=null, eyeWalls=null, labelsWanted=true;
+const barObserver=new ResizeObserver(([e])=>document.documentElement.style.setProperty('--bar-height',`${Math.round(e.target.getBoundingClientRect().height)}px`));barObserver.observe($('bar'));
+function fitOverview(){if(camera.aspect<.95) camera.position.sub(controls.target).multiplyScalar(.95/camera.aspect).add(controls.target);}
+function updateLabels(){labG.visible=labelsWanted&&!eye; $('blab').classList.toggle('on',labG.visible);$('blab').hidden=eye;}
+function wallButton(){const b=$('bwall');b.textContent=wallH===H?'קירות נמוכים':'קירות מלאים';b.classList.toggle('on',wallH!==H);}
+
+for(const [i,r] of ROOMS.entries()){const o=document.createElement('option');o.value=i;o.textContent=r[0];roomSelect.append(o);}
+roomSelect.onchange=()=>goRoom(Number(roomSelect.value));
+function syncWalk(){if(eye&&eyeWalls===null){eyeWalls=wallH;if(wallH!==H){wallH=H;addWalls();}}else if(!eye&&eyeWalls!==null){if(wallH!==eyeWalls){wallH=eyeWalls;addWalls();}eyeWalls=null;}wallButton();updateLabels();walkBar.hidden=!eye;document.body.classList.toggle('walking',eye);renderer.domElement.style.cursor=eye?'grab':'';}
+function aim(){const p=camera.position;camera.lookAt(p.x+Math.sin(yaw)*Math.cos(pitch),p.y+Math.sin(pitch),p.z-Math.cos(yaw)*Math.cos(pitch));}
+function goRoom(i){const r=ROOMS[i];if(!r)return; roomSelect.value=i; controls.enabled=false;camera.fov=67;camera.updateProjectionMatrix();camera.position.set(r[1],1.58,r[2]);yaw=r[3];pitch=-.16;aim();}
+function inside(x,z,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [a,b]=poly[i],[c,d]=poly[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)yes=!yes;}return yes;}
+function indoorClear(x,z){const samples=[[0,0],[.12,0],[-.12,0],[0,.12],[0,-.12]];if(!samples.every(([dx,dz])=>[D.floor,D.mamad,D.balcony,...D.wet].some(p=>inside(x+dx,z+dz,p))))return false;
+ if(D.boxes.some(([a,b,c,d])=>x>Math.min(a,c)-.13&&x<Math.max(a,c)+.13&&z>Math.min(b,d)-.13&&z<Math.max(b,d)+.13))return false;
+ for(const [a,b,c,d] of D.thin){const dx=c-a,dz=d-b,L=dx*dx+dz*dz;if(L<.003)continue;const q=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/L));if(Math.hypot(x-a-q*dx,z-b-q*dz)<.14)return false;}
+ for(const [a,b,c,d,ty] of D.wins)if(ty!=='door'&&x>Math.min(a,c)-.12&&x<Math.max(a,c)+.12&&z>Math.min(b,d)-.12&&z<Math.max(b,d)+.12)return false;
+ for(const o of placements()){if(o.y||o.h<.28)continue;const dx=x-o.x,dz=z-o.z,cs=Math.cos(o.yaw),sn=Math.sin(o.yaw);if(Math.abs(dx*cs-dz*sn)<o.w/2+.10&&Math.abs(dx*sn+dz*cs)<o.d/2+.10)return false;}
+ return true;}
+function step(n,side=0){if(!eye)return;const p=camera.position,x=p.x+(Math.sin(yaw)*n+Math.cos(yaw)*side)*.24,z=p.z+(-Math.cos(yaw)*n+Math.sin(yaw)*side)*.24;if(indoorClear(x,z))p.set(x,p.y,z);else if(indoorClear(x,p.z))p.x=x;else if(indoorClear(p.x,z))p.z=z;aim();}
+walkBar.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.step)));
+walkBar.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{yaw+=.23*Number(b.dataset.turn);aim();});
+const canvas=renderer.domElement;
+canvas.addEventListener('pointerdown',e=>{if(!eye||!e.isPrimary)return;lastPointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!eye||!lastPointer||!e.isPrimary)return;const [x,y]=lastPointer;yaw+=(e.clientX-x)*.006;pitch=Math.max(-.75,Math.min(.75,pitch+(e.clientY-y)*.006));lastPointer=[e.clientX,e.clientY];aim();});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{lastPointer=null;});
+window.addEventListener('keydown',e=>{if(!eye||catalog.open||e.altKey||e.ctrlKey||e.metaKey||/^(select|button|a|input)$/i.test(e.target?.tagName||''))return;const k=e.key.toLowerCase();if(k==='w'||k==='arrowup')step(1);else if(k==='s'||k==='arrowdown')step(-1);else if(k==='a')step(0,-1);else if(k==='d')step(0,1);else if(k==='arrowleft'){yaw-=.12;aim();}else if(k==='arrowright'){yaw+=.12;aim();}else return;e.preventDefault();});
+
+view3d();
 function setOn(id){for(const k of ['b3d','btop','beye']) $(k).classList.toggle('on',k===id);}
 $('b3d').onclick=()=>{view3d();setOn('b3d');}; $('btop').onclick=()=>{viewTop();setOn('btop');}; $('beye').onclick=()=>{viewEye();setOn('beye');};
 $('bwall').onclick=e=>{wallH=wallH===H?1.3:H; e.target.classList.toggle('on',wallH!==H); e.target.textContent=wallH===H?'קירות נמוכים':'קירות מלאים'; addWalls();};
 $('bfur').onclick=e=>{furG.visible=!furG.visible; e.target.classList.toggle('on',furG.visible);};
-$('blab').onclick=e=>{labG.visible=!labG.visible; e.target.classList.toggle('on',labG.visible);};
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);});
+$('blab').onclick=()=>{labelsWanted=!labelsWanted; updateLabels();};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); if(!eye) ($('btop').classList.contains('on') ? viewTop : view3d)();});
 const q=new URLSearchParams(location.search); if(q.get('v')==='top') {viewTop();setOn('btop');} if(q.get('v')==='eye'){viewEye();setOn('beye');} if(q.get('full')==='1'){wallH=H; addWalls(); $('bwall').textContent='קירות נמוכים'; $('bwall').classList.remove('on');}
-renderer.setAnimationLoop(()=>{controls.update(); renderer.render(scene,camera);});
-window.__apt={camera,controls,scene};
+renderer.setAnimationLoop(()=>{if(!eye) controls.update(); renderer.render(scene,camera);});
+window.__apt={camera,controls,scene,status:()=>({rich:furG.getObjectByName('f13')?.children.length||0,mode:activeSet,rooms:ROOMS.length})};
 </script></body></html>
